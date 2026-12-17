@@ -86,7 +86,7 @@ TANK_BODY = (-.333 + 197 * U, 118.5 * U, 118.5 * U, 85 * U, -1.0, 1 - 2 * 241 / 
 KIT = [(-.217, 118.5 * U, 118.5 * U, 85 * U, -1.0, 1 - 2 * 241 / 1261, .03),
        ((492 - 334) * U, 176 * U, 143.5 * U, 83 * U, -1.0, 1 - 2 * 261 / 1261, .05 * 1000 / 1261)]
 if __name__ == '__main__':
-    W = 'matterlab/out/'; O = sys.argv[1] if len(sys.argv) > 1 else 'models/'
+    W = 'matterlab/out/'; O = sys.argv[1] if len(sys.argv) > 1 else 'matterlab/out/smooth/'
     for n in ['ice_device', 'clear_device']: run(W + n + '.glb', O + n + '.glb', DEVICE)
     run(W + 'tank.glb', O + 'tank.glb', [TANK_BODY], keep_above=TANK_BODY[5] - .004)
     for n in ['ice_kit', 'clear_kit']: run(W + n + '.glb', O + n + '.glb', KIT, keep_above=KIT[0][5] - .004)

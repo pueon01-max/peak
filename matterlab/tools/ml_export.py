@@ -2,7 +2,7 @@ import asyncio, sys, json, os
 from playwright.async_api import async_playwright
 BASE = {'original': {'roughness': .34, 'clearcoat': .55, 'envMapIntensity': 1.0, 'keep': .7, 'logo': 1.1, 'emboss': .2, 'rim': .12},
         'glass': {'transmission': 1, 'thickness': .6, 'ior': 1.5, 'roughness': .02, 'envMapIntensity': 1.5, 'keep': .45, 'logo': 1.1, 'rim': .4, 'film': .2, 'iridescence': .05, 'dispersion': 2}}
-JOBS = [('ice_device', 'original'), ('clear_device', 'original'), ('tank', 'glass'), ('ice_kit', 'original'), ('clear_kit', 'original')]
+JOBS = [('ice_device', 'original'), ('clear_device', 'original'), ('tank', 'glass'), ('ice_kit', 'original'), ('clear_kit', 'original')] + [(f'drink_{k}', 'original') for k in ['mix', 'orange', 'cola', 'wine', 'whisky']]
 if len(sys.argv) > 1: JOBS = [j for j in JOBS if j[0] in sys.argv[1:]]
 OUT = 'matterlab/out'; IN = 'matterlab/inputs'
 async def main():

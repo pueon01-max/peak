@@ -547,17 +547,25 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 /* ───────── copy for the four steps ───────── */
+/* what goes in the tank — one per loop. small Matter Lab objects (generic glasses, no brand marks) */
+const DRINKS = [
+  { key: 'mix', name: '물 + 용액', css: '#5fb4ff', color: 0x2f8fff, emissive: 0x1a78e6, h: 398, desc: '물과 전자담배용 용액을 1:1로 섞어서 넣어요. 가장 기본이 되는 방법이에요.' },
+  { key: 'orange', name: '오렌지 소다', css: '#ff8a1c', color: 0xff8a1c, emissive: 0xb04800, h: 507, desc: '물담배 원리라 음료도 돼요. 오늘은 상큼한 오렌지 소다로!' },
+  { key: 'cola', name: '콜라', css: '#5a2a14', color: 0x4a2210, emissive: 0x200a02, h: 418, desc: '톡 쏘는 콜라를 넣으면 또 다른 한 모금이 돼요.' },
+  { key: 'wine', name: '와인', css: '#9c1238', color: 0x8c0f33, emissive: 0x3a0010, h: 507, desc: '향이 진한 와인도 워터탱크에 담을 수 있어요.' },
+  { key: 'whisky', name: '위스키', css: '#c8781e', color: 0xc8781e, emissive: 0x6a3200, h: 338, desc: '묵직한 위스키로 깊은 향을 즐겨도 좋아요.' },
+];
 const STEPS = [
-  { title: '고르기', dur: 4.4,
-    desc: ['물과 전자담배용 용액을 1:1로 섞거나, 좋아하는 음료를 그대로 써도 돼요.', '오늘은 음료로! 물담배 원리라 워터탱크에 음료를 넣어도 돼요.'],
-    chips: m => [`<span class="chip ${m === 0 ? 'hot' : ''}"><span class="dot" style="background:#8fd0ff"></span>물 <b>50%</b> + 용액 <b>50%</b></span>`, `<span class="chip ${m === 1 ? 'hot' : ''}"><span class="dot" style="background:#a0662f"></span>좋아하는 <b>음료</b></span>`] },
-  { title: '채우기', dur: 4.6,
+  { title: '고르기', dur: 2.2,
+    desc: m => DRINKS[m].desc,
+    chips: m => DRINKS.map((d, i) => `<span class="chip ${m === i ? 'hot' : ''}"><span class="dot" style="background:${d.css}"></span>${i === 0 ? '물 <b>50%</b> + 용액 <b>50%</b>' : d.name}</span>`) },
+  { title: '채우기', dur: 2.8,
     desc: ['워터탱크에 MAX 선을 넘지 않게만 채워주세요.'],
     chips: () => ['<span class="chip hot"><span class="dot" style="background:#ff3b30"></span><b>MAX</b> 선까지만</span>', '<span class="chip">워터탱크 <b>20ml</b></span>'] },
-  { title: '결합하기', dur: 3.8,
+  { title: '결합하기', dur: 2.0,
     desc: ['채운 탱크를 디바이스 옆면에 맞춰 딸깍 끼우면 준비 끝이에요.'],
     chips: () => ['<span class="chip hot">분리형 워터탱크</span>', '<span class="chip">흡입구는 열어서 사용</span>'] },
-  { title: '즐기기', dur: 5.6,
+  { title: '즐기기', dur: 3.0,
     desc: ['한 모금 들이마시면 물속에서 보글보글, 걸러진 향이 부드럽게 올라와요.'],
     chips: () => ['<span class="chip hot">디스플레이로 <b>타임·잔량</b> 확인</span>', '<span class="chip">잔량 0이면 디바이스 교체</span>'] },
 ];
@@ -568,6 +576,7 @@ const LOOP = STEPS.reduce((a, s) => a + s.dur, 0);
    device : 0.702 × 2 × 0.572 (logo face .352 H, display face .287 H — official 360° render)
    tank   : Matter Lab GLB is normalised to height 2 → ×1.261 (1261px tank canvas / 1000px device)  */
 const TANK_S = 1.261;
+const STREAM_TOP = 1.72;
 const TANK = { bodyX: -0.026, bodyW: 0.474, baseTop: -1.013, maxY: -0.644, tip: new THREE.Vector3(-0.36, 1.2, 0) };
 const DOCK = new THREE.Vector3(-0.351 - 0.237 + 0.031, 0.261, 0);   // tank origin when docked on the device's left face
 const KIT = { tankX: -0.274, devX: 0.316, devY: -0.261 };
@@ -603,6 +612,7 @@ shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.04; root.add(shadow);
 /* ───────── loading ───────── */
 const loader = new GLTFLoader();
 const files = { ice_device: 'models/ice_device.glb', clear_device: 'models/clear_device.glb', tank: 'models/tank.glb', ice_kit: 'models/ice_kit.glb', clear_kit: 'models/clear_kit.glb' };
+for (const d of DRINKS) files['drink_' + d.key] = `models/drink_${d.key}.glb`;
 const cache = {}; const progress = {};
 function load(name) {
   if (cache[name]) return cache[name];
@@ -635,8 +645,7 @@ function makeLED(w = 244, h = 800) {
   function draw(st) {
     const { time = 0, liquid = 88, battery = 88, on = 1, gauge = 0 } = st; const cx = w / 2;
     g.clearRect(0, 0, w, h);
-    g.fillStyle = '#05070a'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, (w - 8) / 2); g.fill();
-    const gl = g.createLinearGradient(0, 0, w, 0); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(.35, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fill();
+    if (st.bg) { g.fillStyle = '#05070a'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, (w - 8) / 2); g.fill(); }
     g.globalAlpha = .35 + .65 * on;
     // logo
     g.fillStyle = '#f3f3ee'; g.beginPath(); g.arc(cx, 112, 58, 0, Math.PI * 2); g.fill();
@@ -657,9 +666,22 @@ function makeLED(w = 244, h = 800) {
   draw({}); return { tex, draw, canvas: c };
 }
 const led = makeLED();
+/* LED graphics on a strip that follows the device's rounded display side (no flat card floating off the corners) */
 function ledPlane() {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(PANEL.w, PANEL.h), new THREE.MeshBasicMaterial({ map: led.tex, transparent: true, toneMapped: false }));
-  m.rotation.y = Math.PI / 2; m.position.set(0.3535, PANEL.y, PANEL.z); return m;
+  const A_ = .352, B_ = .287, R_ = .166, z0 = -.23, z1 = .23, y0 = -.775, y1 = .775, N = 48, off = .0035;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const z = z0 + (z1 - z0) * i / N, az = Math.abs(z), f = B_ - R_; let x = A_, nx = 1, nz = 0;
+    if (az > f) { const dz = az - f, dx = Math.sqrt(Math.max(0, R_ * R_ - dz * dz)); x = (A_ - R_) + dx; nx = dx / R_; nz = Math.sign(z) * dz / R_; }
+    pts.push([x + nx * off, z + nz * off]);
+  }
+  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const pos = [], uv = [], idx = [];
+  pts.forEach((p, i) => { const u = 1 - L[i] / L[L.length - 1]; pos.push(p[0], y1, p[1], p[0], y0, p[1]); uv.push(u, 1, u, 0); });
+  for (let i = 0; i < N; i++) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: led.tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+  m.renderOrder = 3; return m;
 }
 
 /* ───────── VERSION A : device + separate tank ───────── */
@@ -700,7 +722,8 @@ A.puffs = makePuffs(14); A.tank.add(A.puffs);
 
 /* ───────── VERSION B : one-piece kit ───────── */
 const B = { kit: new THREE.Group(), led: ledPlane(), bubbles: makeBubbles(70, false), puffs: makePuffs(14) };
-B.led.position.x = 0.351 + KIT.devX + .0025; B.led.position.y = PANEL.y + KIT.devY;
+B.led.position.set(KIT.devX, KIT.devY, 0);
+B.stream = A.stream.clone(); B.stream.material = A.stream.material.clone(); B.kit.add(B.stream);
 B.kit.add(B.led, B.bubbles, B.puffs); verB.add(B.kit);
 
 /* ───────── state / product swap ───────── */
@@ -733,9 +756,10 @@ async function setVer(v) {
 }
 document.querySelectorAll('[data-product]').forEach(b => b.onclick = () => setProduct(b.dataset.product));
 document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => setVer(b.dataset.ver));
-function liquidColor() { // mode 0 = water + liquid, mode 1 = drink (coffee)
-  const drink = state.colorMode === 1;
-  liquidMat.color.set(drink ? 0x8a4f22 : 0x2f8fff); liquidMat.emissive.set(drink ? 0x4a2006 : 0x1a78e6); liquidMat.opacity = drink ? .82 : .72;
+function liquidColor() {
+  const d = DRINKS[state.colorMode];
+  liquidMat.color.set(d.color); liquidMat.emissive.set(d.emissive); liquidMat.opacity = d.key === 'mix' ? .72 : .84;
+  B.stream.material.color.set(d.color); B.stream.material.emissive.set(d.emissive); gaugeFill.style.background = d.key === 'mix' ? '' : d.css;
   A.stream.material.color.copy(liquidMat.color); A.stream.material.emissive.copy(liquidMat.emissive);
 }
 
@@ -746,7 +770,7 @@ let lastStep = -1, lastMode = -1;
 function showStep(i) {
   const s = STEPS[i];
   sNo.textContent = String(i + 1).padStart(2, '0'); sTitle.textContent = s.title;
-  sDesc.textContent = s.desc[Math.min(state.mode, s.desc.length - 1)];
+  sDesc.textContent = typeof s.desc === 'function' ? s.desc(state.mode) : s.desc[0];
   sChips.innerHTML = s.chips(state.mode).join('');
   for (const el of [sNo, sTitle, sDesc, sChips]) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
 }
@@ -786,11 +810,48 @@ addEventListener('resize', resize); resize();
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; });
 
+/* ───────── drinks for STEP 01 (Matter Lab objects) ───────── */
+const DR = new THREE.Group(); root.add(DR); const drinkObjs = [];
+async function loadDrinks() {
+  const gs = await Promise.all(DRINKS.map(d => load('drink_' + d.key).catch(() => null)));
+  gs.forEach((g, i) => {
+    if (!g) return;
+    const s = .28 * DRINKS[i].h / 500, o = prepBody(g.clone(true)); o.scale.setScalar(s);
+    const w = new THREE.Group(); w.add(o); w.userData.s = s; w.scale.setScalar(0); DR.add(w); drinkObjs[i] = w;
+  });
+}
+const _t = new THREE.Vector3();
+function updateDrinks(step, u, now, T) {
+  const n = DRINKS.length, m = state.mode, gap = .5, x0 = -(n - 1) / 2 * gap + .1;
+  const streamObj = state.ver === 'a' ? A.tank : B.kit;
+  const lipLocal = state.ver === 'a' ? _t.set(TANK.bodyX + .02, STREAM_TOP, 0) : _t.set(KIT.tankX + .02, STREAM_TOP, 0);
+  streamObj.updateMatrixWorld(); const target = streamObj.localToWorld(lipLocal.clone()); DR.worldToLocal(target);
+  drinkObjs.forEach((w, i) => {
+    if (!w) return;
+    const s = w.userData.s, row = new THREE.Vector3(x0 + i * gap, -1.04 + s, 1.15);
+    let k = 0, lift = 0, sel = i === m, tilt = 0, pos = row.clone();
+    if (step === 0) {
+      k = easeOut(seg(u, i * .06, .3 + i * .06));
+      if (sel) { const h = easeOut(seg(u, .35, .7)); lift = .16 * h; k *= 1 + .3 * h; } else k *= 1 - .18 * seg(u, .35, .7);
+      pos.y += lift + Math.sin(now / 500 + i) * .02;
+    } else if (step === 1) {
+      if (sel) {
+        const go = ease(seg(u, 0, .2)), back = ease(seg(u, .84, 1));
+        tilt = -1.95 * go * (1 - back);
+        const lip = new THREE.Vector3(-Math.sin(tilt) * s * .95, Math.cos(tilt) * s * .95, 0);
+        const pour = target.clone().sub(lip);
+        pos = row.clone().setY(row.y + .16).lerp(pour, go * (1 - back)); k = 1.3 * (1 - back * .99);
+      } else k = .82 * (1 - ease(seg(u, 0, .2)));
+    }
+    w.position.copy(pos); w.rotation.set(0, (step === 0 ? Math.sin(now / 900 + i) * .4 : 0), tilt); w.scale.setScalar(Math.max(k, .0001)); w.visible = k > .002;
+  });
+}
+
 /* ───────── the timeline ───────── */
 function frame(now) {
   const T = state.manualT ?? (now / 1000 - state.t0);
   const loopN = Math.floor(T / LOOP), t = T - loopN * LOOP;
-  const mode = ((loopN % 2) + 2) % 2;
+  const mode = ((loopN % DRINKS.length) + DRINKS.length) % DRINKS.length;
   if (mode !== state.mode) { state.mode = mode; lastStep = -1; }
   let step = 0; for (let i = 0; i < STEPS.length; i++) if (t >= T_STEP[i]) step = i;
   const u = (t - T_STEP[step]) / STEPS[step].dur;              // 0..1 inside the step
@@ -850,7 +911,7 @@ function frame(now) {
     A.surface.position.set(TANK.bodyX, TANK.baseTop + h + .002, 0); A.surface.material.opacity = .55 + .25 * Math.sin(now / 300);
     // pouring stream during step 2
     const pour = step === 1 ? seg(u, .16, .24) * (1 - seg(u, .8, .9)) : 0;
-    const top = 2.3, bottom = TANK.baseTop + h; A.stream.visible = pour > .01;
+    const top = STREAM_TOP, bottom = TANK.baseTop + h; A.stream.visible = pour > .01;
     A.stream.scale.set(pour, top - bottom, pour); A.stream.position.set(TANK.bodyX + .02, (top + bottom) / 2, 0);
     // MAX ring glow
     A.ring.material.opacity = step === 1 ? .35 + .65 * Math.max(seg(u, .7, .82), .5 + .5 * Math.sin(now / 160)) * seg(u, .1, .2) : step === 2 ? .3 * (1 - u) : 0;
@@ -872,7 +933,8 @@ function frame(now) {
     const k = ease(seg(u, 0, .3));
     const p = mixPose(step === 0 && T < LOOP ? poses[0] : prev, poses[step], k);
     p[4] += Math.sin(now / 1700) * .06; pose(B.kit, p);
-    const hh = (TANK.maxY - TANK.baseTop) * fill;
+    const pourB = step === 1 ? seg(u, .16, .24) * (1 - seg(u, .8, .9)) : 0, capTop = .78;
+    B.stream.visible = pourB > .01; B.stream.scale.set(pourB, STREAM_TOP - capTop, pourB); B.stream.position.set(KIT.tankX + .02, (STREAM_TOP + capTop) / 2, 0);
     updateBubbles(B.bubbles, now, step === 3 ? seg(u, .1, .25) * (1 - seg(u, .9, 1)) : 0, 1, { x: KIT.tankX, w: TANK.bodyW * .7, y0: TANK.baseTop + .02, y1: TANK.maxY, top: .9, z: .26 });
     updatePuffs(B.puffs, now, step === 3 ? seg(u, .25, .4) * (1 - seg(u, .88, 1)) : 0, new THREE.Vector3(KIT.tankX - .33, 1.2, 0));
     // gauge next to the tank: rises to MAX
@@ -883,6 +945,7 @@ function frame(now) {
     place(tags.click, B.kit, new THREE.Vector3(KIT.devX - .351, .4, .3), step === 2 && u > .55, 10, -50);
     if (step === 3) { const kk = seg(u, .25, .95); ledState.on = 1; ledState.time = kk * 9; ledState.gauge = kk; }
   }
+  updateDrinks(step, u, now, T);
   led.draw(ledState);
   renderer.render(scene, camera);
   if (!state.paused) requestAnimationFrame(frame);
@@ -929,6 +992,7 @@ if (q.has('t')) { state.manualT = +q.get('t'); }
 window.__peak = { state, setTime: t => { state.manualT = t; }, frame };
 await setVer(q.get('v') === 'b' ? 'b' : 'a');
 if (q.get('p') === 'clear') await setProduct('clear');
+loadDrinks();
 requestAnimationFrame(frame); requestAnimationFrame(specTick);
 // warm the other product / version in the background
 setTimeout(() => { load(state.product === 'ice' ? 'clear_device' : 'ice_device'); load('ice_kit'); load('clear_kit'); }, 2500);

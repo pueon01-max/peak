@@ -9,7 +9,7 @@
 
 | 영역 | 내용 |
 |---|---|
-| 히어로 | 사용법 4단계 자동 재생 · 오른쪽 위에서 ICE / CLEAR, 3D 버전 A / B 전환 |
+| 히어로 | 사용법 4단계 자동 재생(한 바퀴 약 10초) · 바퀴마다 넣는 것이 바뀌어요(물+용액 → 오렌지 소다 → 콜라 → 와인 → 위스키) · 오른쪽 위에서 ICE / CLEAR, 3D 버전 A / B 전환 |
 | VER. A 분리형 | 디바이스와 워터탱크를 따로 만든 3D예요. 탱크가 실제로 떨어지고, 물이 MAX 선까지 차오르고, 딸깍 결합돼요 |
 | VER. B 키트형 | 키트를 한 덩어리로 만든 3D예요. 제품은 돌면서 보여주고, 채우는 양·MAX·분리형 안내는 2D 라벨로 보여줘요 |
 | 라인업 | 공식몰의 보라 파일철·클립·별 스티커를 가져온 ICE / CLEAR 카드 |
@@ -26,7 +26,7 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 사이트 전체 (HTML · CSS · JS 한 파일, three.js는 jsDelivr CDN) |
-| `models/` | Matter Lab에서 내보낸 GLB 5종 (텍스처 JPEG로 압축) |
+| `models/` | Matter Lab에서 내보낸 GLB — 디바이스 2 · 워터탱크 · 키트 2 · 음료 5 |
 | `img/` | 공식몰 제품 누끼, 라이프스타일 사진, 로고 |
 | `matterlab/inputs/<모델>/` | Matter Lab에 넣은 5컷 (front · side · top · bottom · back, 투명 PNG) |
 | `matterlab/cut/` | 5컷의 재료: 제품 사진 누끼, 360° 렌더에서 뽑은 디스플레이·로고·뒷면, 흡입구를 연 탱크 합성본 |
@@ -46,7 +46,9 @@
 
 1. `python3 matterlab/tools/build_inputs.py` → `matterlab/inputs/` 5컷이 다시 만들어져요.
 2. Matter Lab을 로컬 서버(8766 포트)로 띄운 뒤 `python3 matterlab/tools/ml_export.py` → `matterlab/out/`에 GLB가 나와요. 손으로 할 때는 4컷 → 3D 오브제 탭에 5장을 넣고, 각 사진의 윤곽 편집에서 '그림자 제거'와 '바닥 반사 제거'를 끈 다음 생성하면 돼요.
-3. `python3 matterlab/tools/smooth_glb.py` → Matter Lab 결과의 울퉁불퉁한 면을 실측한 모양(둥근 사각 기둥)에 맞춰 평평하게 펴고, 텍스처를 줄여서 `models/`에 넣어요. Matter Lab의 메시·UV·텍스처는 그대로 두고 점 위치만 옮겨요. 흡입구와 캡은 그대로 둬요.
+3. `python3 matterlab/tools/smooth_glb.py` → Matter Lab 결과의 울퉁불퉁한 면을 실측한 모양(둥근 사각 기둥)에 맞춰 평평하게 펴요. 흡입구와 캡은 그대로 둬요.
+4. `python3 matterlab/tools/retexture.py` → 디바이스 표면을 한 장으로 이어서 다시 입혀요. 같은 5컷(정면 사진, 360° 렌더 뒷면·결합면)을 둘레를 따라 감싸고, 디스플레이 유리는 둥근 모서리를 감싸며 이어지게 그려요. 키트는 디바이스 부분만 바꾸고 탱크는 Matter Lab 텍스처를 그대로 써요.
+5. 고르기 단계의 음료 5종은 `python3 matterlab/tools/drinks.py`로 4컷을 그린 뒤 같은 방법으로 Matter Lab에 넣었어요. 상표가 없는 일반 잔으로 그렸어요.
 
 ## 내 컴퓨터에서 열기
 
