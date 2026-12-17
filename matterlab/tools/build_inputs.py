@@ -89,7 +89,7 @@ def build_device(kind, out):
 
 SPOUT_TOP = 161          # rows of open spout above the cap top in cut/tank_open.png (tank photo scale)
 TANK_CAP = 1020          # cap top -> bottom, in device units (device body = 1000); measured on the kit photos
-KIT_DEV_S = 1.12         # kit: device shown 12% larger relative to the tank (same as the web's VER. A)
+KIT_DEV_S = 1.0          # kit proportions straight from the official kit photo (tank cap ≈ 1.02 × device height)
 def tank_views(cap_units=None):
     cap_units = int(round(cap_units or TANK_CAP))
     """open-spout tank (spout composited from the official kit photo onto the tank photo)"""

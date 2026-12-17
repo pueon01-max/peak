@@ -578,10 +578,10 @@ const LOOP = STEPS.reduce((a, s) => a + s.dur, 0);
 const TANK_S = 1.261;
 const STREAM_TOP = 1.42;
 const TANK = { bodyX: -0.026, bodyW: 0.474, baseTop: -1.013, maxY: -0.644, tip: new THREE.Vector3(-0.36, 1.2, 0) };
-const DEV_S = 1.12;                                                   // device shown 12% larger relative to the tank (VER. A)
+const DEV_S = 1.0;                                                    // device : tank exactly as the official kit photo (tank cap ≈ 1.02 × device height)
 const DOCK = new THREE.Vector3(-0.351 * DEV_S - 0.237 + 0.026, 0.261, 0);   // tank origin when docked on the device's left face (bottoms aligned)
-/* kit (VER. B): Matter Lab canvas 634×1126 px, device 12% larger than the tank like VER. A; scene px→unit 0.002, bottom on the floor */
-const KIT = { s: 1.126, tankX: -0.282, devX: 0.282, devY: 0, bodyW: 0.422, baseTop: -0.778, maxY: -0.448, capTop: 0.822, tip: new THREE.Vector3(-0.42, 1.18, 0) };
+/* kit (VER. B): Matter Lab canvas 668×1261 px, proportions from the official kit photo; scene px→unit 0.002, bottom on the floor */
+const KIT = { s: 1.261, tankX: -0.274, devX: 0.316, devY: 0, bodyW: 0.474, baseTop: -0.752, maxY: -0.384, capTop: 1.04, tip: new THREE.Vector3(-0.5, 1.45, 0) };
 const PANEL = { z: -0.026, w: 0.47, y: 0.004, h: 1.6 };              // display pill on the +X face
 
 /* ───────── renderer / scene ───────── */
@@ -894,8 +894,8 @@ function frame(now) {
     let dv, tk, click = 0; const DX = .42, DA = -.06;     // dock pose: logo face to the camera, tank on the left (like the product photo)
     if (step === 0) {
       const k = ease(seg(u, 0, .35));
-      dv = mixPose([DX, 0, 0, 0, -.34, 0], P.dev0, T < LOOP ? 1 : k);
-      const tankFrom = [DX + DOCK.x * Math.cos(-.34), DOCK.y, -DOCK.x * Math.sin(-.34), 0, -.34, 0];  // tank leaves the device
+      dv = mixPose([DX, 0, 0, 0, -.52, 0], P.dev0, T < LOOP ? 1 : k);
+      const tankFrom = [DX + DOCK.x * Math.cos(-.52), DOCK.y, -DOCK.x * Math.sin(-.52), 0, -.52, 0];  // tank leaves the device
       tk = mixPose(tankFrom, P.tank0, T < LOOP ? 1 : k);
       dv[4] += Math.sin(now / 1600) * .12; tk[4] += Math.sin(now / 1400 + 1) * .1;
     } else if (step === 1) {
@@ -908,7 +908,7 @@ function frame(now) {
       tk = mixPose(mixPose(P.tank1, at(.5, DA), k), at(0, DA), k2);       // slide in from the left, snap flush
       click = Math.sin(Math.PI * seg(u, .58, .74));
     } else {
-      const a = lerp(DA, -.34, ease(u));
+      const a = lerp(DA, -.52, ease(u));
       dv = [DX, bob * .5, 0, 0, a, 0];
       tk = [DX + DOCK.x * Math.cos(a), DOCK.y + bob * .5, -DOCK.x * Math.sin(a), 0, a, 0];
     }
@@ -937,7 +937,7 @@ function frame(now) {
     if (step === 2 && u > .6) ledState.on = 1;
   } else {
     /* VERSION B — the kit turns to show each part, 2D guides carry the explanation */
-    const poses = [[.15, bob, 0, 0, .55, 0, 1], [.5, .12, .9, 0, .3, 0, 1.06], [.2, .02, .3, .03, .22, 0, 1.04], [.1, bob * .5, 0, 0, -.35, 0, 1]];
+    const poses = [[.15, bob, 0, 0, .55, 0, 1], [.5, .12, .9, 0, .3, 0, 1.06], [.2, .02, .3, .03, -.06, 0, 1.04], [.15, bob * .5, 0, 0, -.52, 0, 1]];
     const prev = poses[(step + 3) % 4];
     const k = ease(seg(u, 0, .3));
     const p = mixPose(step === 0 && T < LOOP ? poses[0] : prev, poses[step], k);
