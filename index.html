@@ -74,7 +74,70 @@ a{color:inherit;text-decoration:none}
 /* giant tagline that fills with water during STEP 02 */
 #tagWater{position:absolute;left:0;top:0;width:10px;height:10px;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:0;transition:opacity .6s}
 #tagWater.on{opacity:1}
+/* light: a soft glow behind the product, edges a little darker all around */
+.hero{--px:66%;--py:52%}
+.halo{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse 20vw 34vh at var(--px) var(--py),rgba(255,255,255,.85),rgba(255,255,255,.35) 42%,rgba(255,255,255,0) 72%),
+  radial-gradient(ellipse 24vw 8vh at var(--px) calc(var(--py) + 21vh),rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.beam{position:absolute;top:-4vh;left:calc(var(--px) - 19vw);width:38vw;height:calc(var(--py) + 30vh);pointer-events:none;filter:blur(26px);opacity:.9}
+.beam i{position:absolute;inset:0;clip-path:polygon(41% 0,59% 0,92% 100%,8% 100%);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.42) 55%,rgba(255,255,255,.12) 92%,rgba(255,255,255,0))}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:3;background:
+  radial-gradient(ellipse 78% 82% at var(--px) 48%,rgba(6,26,66,0) 50%,rgba(6,26,66,.13) 74%,rgba(6,26,66,.30) 100%)}
+@media (max-width:760px){.beam{display:none}.halo{background:radial-gradient(ellipse 60vw 26vh at var(--px) var(--py),rgba(255,255,255,.8),rgba(255,255,255,0) 72%)}.vig{background:radial-gradient(ellipse 95% 70% at 50% 40%,rgba(6,26,66,0) 55%,rgba(6,26,66,.24) 100%)}}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+/* how-to pictograms */
+.g-main{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.g-pic{--dc:#1668e6;width:92px;height:92px;border-radius:24px;display:grid;place-items:center;flex:none;position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 30% 10%,#6cc0ff 0%,#2a86ff 45%,#1246b8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -12px 24px rgba(4,20,70,.35),0 14px 30px -12px rgba(18,80,200,.7)}
+.g-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 42%);pointer-events:none}
+.g-pic svg{width:82%;height:82%;overflow:visible;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.g-pic .thin{stroke-width:2;opacity:.55}
+.g-pic .lq,.g-pic .lqf{fill:var(--dc);stroke:none;filter:brightness(1.35) saturate(1.2)}
+.g-pic .dev{fill:rgba(255,255,255,.22)}
+.g-pic .max{stroke:#ff5a4f;stroke-width:2.4;stroke-dasharray:4 3}
+.g-pic .maxt{fill:#fff;stroke:none;font:800 8px Inter,sans-serif;letter-spacing:.02em}
+.g-pic .tick{stroke:#c6ec5f;stroke-width:3.2;stroke-dasharray:14;stroke-dashoffset:14;animation:pTick 2.2s .5s ease-out infinite}
+.g-pic .p1b{animation:pHop 2.2s cubic-bezier(.3,1.6,.5,1) infinite;transform-origin:40px 66px}
+.g-pic .p1a{opacity:.6}
+.g-pic .p2w{transform-box:fill-box;transform-origin:50% 100%;animation:pFill 2.8s ease-in-out infinite}
+.g-pic .p2d{animation:pDrop 2.8s ease-in infinite}
+.g-pic .p3t{animation:pSlide 2s cubic-bezier(.3,1.5,.5,1) infinite}
+.g-pic .p3c{stroke:#c6ec5f;opacity:0;animation:pClick 2s ease-out infinite}
+.g-pic .b{fill:#fff;stroke:none;animation:pBub 1.4s ease-in infinite}.g-pic .b2{animation-delay:.45s}.g-pic .b3{animation-delay:.9s}
+.g-pic .pf{fill:rgba(255,255,255,.85);stroke:none;transform-box:fill-box;transform-origin:center;animation:pPuff 3s ease-out infinite}.g-pic .pf2{animation-delay:.35s}.g-pic .pf3{animation-delay:.7s}
+@keyframes pHop{0%,15%{transform:translateY(0)}35%,75%{transform:translateY(-9px)}95%,100%{transform:translateY(0)}}
+@keyframes pTick{0%,30%{stroke-dashoffset:14;opacity:0}45%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pFill{0%{transform:scaleY(.02)}70%,88%{transform:scaleY(.95)}100%{transform:scaleY(.95);opacity:0}}
+@keyframes pDrop{0%{transform:translateY(-8px);opacity:0}15%{opacity:1}55%{transform:translateY(28px);opacity:1}62%,100%{transform:translateY(30px);opacity:0}}
+@keyframes pSlide{0%,10%{transform:translateX(-16px)}45%,100%{transform:translateX(0)}}
+@keyframes pClick{0%,42%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}75%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.g-pic .p3c{transform-box:fill-box;transform-origin:center}
+@keyframes pBub{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-20px);opacity:0}}
+@keyframes pPuff{0%{transform:scale(.3);opacity:0}25%{opacity:.95}100%{transform:scale(1.8) translateY(-4px);opacity:0}}
+.g-pic.sm{width:64px;height:64px;border-radius:18px;margin:6px 0 4px}
+/* default card: dark glass so the how-to stands out from the sky */
+.guide.v1 .g-card{background:rgba(9,15,28,.74);color:#fff;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 40px 90px -30px rgba(4,18,52,.75),inset 0 1px 0 rgba(255,255,255,.12)}
+.guide.v1 .g-logo{filter:invert(1)}
+.guide.v1 .g-head{border-bottom-color:rgba(255,255,255,.1)}
+.guide.v1 .g-label{color:rgba(255,255,255,.72);border-left-color:rgba(255,255,255,.22)}
+.guide.v1 .g-auto{color:rgba(255,255,255,.55)}
+.guide.v1 .g-step{color:#7cc4ff}.guide.v1 .g-step span{color:rgba(255,255,255,.45)}
+.guide.v1 .g-title{color:#fff;margin-top:4px}
+.guide.v1 .g-desc{color:rgba(255,255,255,.8);margin-top:14px}
+.guide.v1 .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
+.guide.v1 .chip.hot{background:#c6ec5f;border-color:#c6ec5f;color:#0c1016}
+.guide.v1 .g-prog{gap:6px;margin-top:18px}
+.guide.v1 .g-prog i{height:auto;background:none;overflow:visible;display:grid;justify-items:start;gap:6px;font-style:normal}
+.guide.v1 .g-prog .gi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:all .35s}
+.guide.v1 .g-prog .gi svg{width:14px;height:14px;fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.guide.v1 .g-prog em{font-style:normal;font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:-.01em}
+.guide.v1 .g-prog u{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.guide.v1 .g-prog u b{position:absolute;inset:0 auto 0 0;width:0;background:#c6ec5f;border-radius:3px}
+.guide.v1 .g-prog i.done .gi{background:rgba(198,236,95,.18)}.guide.v1 .g-prog i.done .gi svg{stroke:#c6ec5f;stroke-width:2.4}
+.guide.v1 .g-prog i.done em{color:rgba(255,255,255,.75)}.guide.v1 .g-prog i.done u b{width:100%;background:rgba(198,236,95,.55)}
+.guide.v1 .g-prog i.on .gi{background:#c6ec5f;box-shadow:0 0 0 5px rgba(198,236,95,.2)}.guide.v1 .g-prog i.on .gi svg{stroke:#0c1016;stroke-width:2}
+.guide.v1 .g-prog i.on em{color:#fff}
+.guide.v3 .g-main{margin-top:14px}.guide.v3 .g-line{margin-top:0}
 /* guide (how-to) — hierarchy: ① what to do now (title + one line) ② where you are (small step label + progress) ③ extras (chips) */
 .guide{position:absolute;left:clamp(16px,3.4vw,56px);top:50%;transform:translateY(-50%);width:min(400px,36vw);z-index:5;color:var(--ink)}
 .g-card{padding:22px 24px 20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow)}
@@ -128,11 +191,18 @@ a{color:inherit;text-decoration:none}
 /* progress rail */
 .rail{position:absolute;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(720px,calc(100% - 32px));padding:8px;border-radius:var(--r-s);background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .rail button{position:relative;text-align:left;padding:10px 12px 12px;border-radius:12px;overflow:hidden;transition:background .3s}
-.rail button.on{background:#fff}
+.rail button.on{background:#0c1016;color:#fff;box-shadow:0 12px 26px -12px rgba(4,18,52,.7)}
+.rail button{display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center}
+.rail .ri{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(12,16,22,.06);transition:all .35s}
+.rail .ri svg{width:15px;height:15px;fill:none;stroke:var(--ink-3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail button.on .ri{background:#c6ec5f}.rail button.on .ri svg{stroke:#0c1016;stroke-width:2}
+.rail button.on .n{color:rgba(255,255,255,.55)}
+.rail button.done .ri{background:rgba(12,16,22,.1)}
 .rail .n{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
 .rail .t{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em}
 .rail .bar{position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:3px;background:rgba(12,16,22,.08);overflow:hidden}
 .rail .bar i{display:block;height:100%;width:0;background:var(--sky-0);border-radius:3px}
+.rail button.on .bar{background:rgba(255,255,255,.16)}.rail button.on .bar i{background:#c6ec5f}
 .rail button.done .bar i{width:100%;background:rgba(12,16,22,.25)}
 /* 3D anchored labels */
 .tag3d{position:absolute;left:0;top:0;z-index:4;pointer-events:none;font-size:12px;font-weight:700;letter-spacing:.02em;padding:7px 11px;border-radius:var(--pill);background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);white-space:nowrap;opacity:0;transition:opacity .35s;will-change:transform}
@@ -304,6 +374,9 @@ footer a.btn{background:#fff;color:var(--ink)}
   .g-head{padding-bottom:10px;margin-bottom:10px}
   .g-logo{height:12px}
   .g-title{font-size:26px}
+  .g-pic{width:62px;height:62px;border-radius:18px}.g-main{gap:12px}
+  .guide.v1 .g-desc{margin-top:8px}.guide.v1 .g-prog em{display:none}.guide.v1 .g-prog{margin-top:12px}.guide.v1 .g-prog .gi{width:22px;height:22px}
+  .rail .ri{display:none}.rail button{display:block}
   .g-desc{font-size:14px;margin-top:4px}
   .g-list li:not(.on){display:none}
   .g-list::before,.g-list .line{display:none}
@@ -369,9 +442,12 @@ footer a.btn{background:#fff;color:var(--ink)}
     <div class="cloud" style="left:52%;top:6%;width:26vw;height:9vw;animation-duration:46s;animation-direction:reverse"></div>
     <div class="cloud" style="left:70%;top:30%;width:30vw;height:10vw;animation-duration:52s;opacity:.7"></div>
     <div class="ripple"></div>
+    <div class="halo"></div>
+    <div class="beam"><i></i></div>
   </div>
   <div id="tagWater" aria-hidden="true"></div>
   <canvas id="stage" aria-label="픽바 H2O 사용법을 자동으로 보여주는 3D 장면"></canvas>
+  <div class="vig" aria-hidden="true"></div>
 
   <div class="heroinfo">
     <div class="name" id="heroName">PEAKBAR H2O ICE</div>
@@ -383,10 +459,10 @@ footer a.btn{background:#fff;color:var(--ink)}
   <div class="guide v1" id="guide" aria-live="polite"></div>
 
   <div class="rail" id="rail">
-    <button data-step="0"><span class="n">01</span><span class="t">고르기</span><span class="bar"><i></i></span></button>
-    <button data-step="1"><span class="n">02</span><span class="t">채우기</span><span class="bar"><i></i></span></button>
-    <button data-step="2"><span class="n">03</span><span class="t">결합하기</span><span class="bar"><i></i></span></button>
-    <button data-step="3"><span class="n">04</span><span class="t">즐기기</span><span class="bar"><i></i></span></button>
+    <button data-step="0"><span class="ri" data-ico="0"></span><span class="n">01</span><span class="t">고르기</span><span class="bar"><i></i></span></button>
+    <button data-step="1"><span class="ri" data-ico="1"></span><span class="n">02</span><span class="t">채우기</span><span class="bar"><i></i></span></button>
+    <button data-step="2"><span class="ri" data-ico="2"></span><span class="n">03</span><span class="t">결합하기</span><span class="bar"><i></i></span></button>
+    <button data-step="3"><span class="ri" data-ico="3"></span><span class="n">04</span><span class="t">즐기기</span><span class="bar"><i></i></span></button>
   </div>
   <div class="loader" id="loader"><span>3D 제품 불러오는 중</span><i><b id="loadbar"></b></i></div>
 
@@ -624,7 +700,11 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.75;
 const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
-const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 5, 6); scene.add(key);
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(3, 5, 6); scene.add(key);
+// product lighting: a soft spot from above-front, and rim lights from behind so the edges glow
+const spot = new THREE.SpotLight(0xfff4e6, 2.2, 0, .32, .75, 0); spot.position.set(1.2, 8, 7); scene.add(spot, spot.target);
+const rimL = new THREE.DirectionalLight(0xdcefff, 1.6); rimL.position.set(-5, 3, -4); scene.add(rimL);
+const rimR = new THREE.DirectionalLight(0xffffff, 1.1); rimR.position.set(6, 2, -3); scene.add(rimR);
 scene.add(new THREE.HemisphereLight(0xdff1ff, 0xf4ead2, 0.6));
 
 const root = new THREE.Group(); scene.add(root);
@@ -646,18 +726,18 @@ function surfAt(x, t) {
     + water.s * (x - .5) - .02 * water.pk * Math.exp(-d * d / .0025) * (.75 + .25 * Math.sin(t * 18));
 }
 addEventListener('pointermove', e => { water.push += (e.movementX || 0) / innerWidth * .9; });
-const tagU = { uWave: { value: new THREE.Vector3() }, uMask: { value: null }, uBlur: { value: null }, uRect: { value: new THREE.Vector4() }, uTime: { value: 0 }, uFill: { value: .3 },
+const tagU = { uWave: { value: new THREE.Vector3() }, uMask: { value: null }, uBlur: { value: null }, uShadow: { value: null }, uRect: { value: new THREE.Vector4() }, uTime: { value: 0 }, uFill: { value: .3 },
   uW1: { value: new THREE.Color(0x1668e6) }, uW2: { value: new THREE.Color(0x8fd6ff) }, uTilt: { value: new THREE.Vector2() }, uReady: { value: 0 } };
 const tagMat = new THREE.ShaderMaterial({ uniforms: tagU, transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true,
   vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `
-  uniform sampler2D uMask, uBlur; uniform vec3 uWave; uniform vec4 uRect; uniform float uTime, uFill, uReady; uniform vec3 uW1, uW2; uniform vec2 uTilt;
+  uniform sampler2D uMask, uBlur, uShadow; uniform vec3 uWave; uniform vec4 uRect; uniform float uTime, uFill, uReady; uniform vec3 uW1, uW2; uniform vec2 uTilt;
   float M(vec2 p){ return texture2D(uMask, p).r; }
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   void main(){
     if (uReady < .5) discard;
     vec2 uv = (gl_FragCoord.xy - uRect.xy) / uRect.zw;
-    if (uv.x < -.02 || uv.x > 1.06 || uv.y < -.12 || uv.y > 1.02) discard;
+    if (uv.x < -.02 || uv.x > 1.09 || uv.y < -.17 || uv.y > 1.02) discard;
     float t = uTime, m = M(uv);
     // surface height from the wave simulation (+ fine capillary ripples), liquid climbs the walls a little (meniscus)
     float blurC = texture2D(uBlur, uv).r;
@@ -665,42 +745,57 @@ const tagMat = new THREE.ShaderMaterial({ uniforms: tagU, transparent: true, dep
     float surf = uFill + .011 * sin(uv.x * 9. - t * 1.7) + .006 * sin(uv.x * 17. + t * 2.4 + 1.3) + .0025 * sin(uv.x * 43. - t * 3.9)
                + uWave.x * (uv.x - .5) - .02 * uWave.y * exp(-px * px / .0025) * (.75 + .25 * sin(t * 18.));
     float slope = (.099 * cos(uv.x * 9. - t * 1.7) + .102 * cos(uv.x * 17. + t * 2.4 + 1.3) + .1075 * cos(uv.x * 43. - t * 3.9) + uWave.x) * 4.;
-    // extruded depth toward the lower right (follows the pointer a little)
-    vec2 ex = vec2(.0022 + uTilt.x * .0016, -.0052 + uTilt.y * .0022);
-    float side = 0., sideK = 0.;
-    for (int i = 1; i <= 12; i++) { if (side < .5 && M(uv - ex * float(i)) > .5) { side = 1.; sideK = float(i) / 12.; } }
+    // thick clear glass: march back toward the lower right in small steps so the depth is smooth (no stair steps)
+    vec2 ex = vec2(.014 + uTilt.x * .010, -.032 + uTilt.y * .014) / 28.;
+    float cov = 0., k = 1.;
+    for (int i = 28; i >= 1; i--) { float sm = M(uv - ex * float(i)); if (sm > .5) k = float(i) / 28.; cov = max(cov, sm); }
     // bevel normal from the blurred mask
     vec2 e = 2. / uRect.zw;
     float bx = texture2D(uBlur, uv + vec2(e.x, 0.)).r - texture2D(uBlur, uv - vec2(e.x, 0.)).r;
     float by = texture2D(uBlur, uv + vec2(0., e.y)).r - texture2D(uBlur, uv - vec2(0., e.y)).r;
-    vec3 n = normalize(vec3(-bx * 7., -by * 7., 1.)), L = normalize(vec3(-.45, .7, .75));
-    float diff = clamp(dot(n, L), 0., 1.), spec = pow(clamp(dot(reflect(-L, n), vec3(0., 0., 1.)), 0., 1.), 28.);
-    float rim = 1. - n.z;
-    float topH = .022;                                   // the liquid's top surface, seen slightly from above
+    vec3 n = normalize(vec3(-bx * 6., -by * 6., 1.)), L = normalize(vec3(-.5, .75, .7));
+    float diff = clamp(dot(n, L), 0., 1.), spec = pow(clamp(dot(reflect(-L, n), vec3(0., 0., 1.)), 0., 1.), 40.);
+    float rim = 1. - n.z, lit = dot(n.xy, normalize(vec2(-.6, .8)));      // + on the upper-left bevel, - on the lower-right
+    float sheen = smoothstep(.06, 0., abs(uv.x * .8 + uv.y * .55 - fract(t * .06) * 2.6 + .4)) * .16;   // slow light sweep
+    float topH = .012;
     vec4 col = vec4(0.);
     if (m > .02) {
       float a = smoothstep(.02, .55, m);
-      vec3 c = vec3(.94, .975, 1.) * (.72 + .3 * diff) + spec;          // empty glass part
-      float al = .30 + .55 * rim + spec * .5;
       float d = surf - uv.y;
+      // glass face: clear, defined by a crisp bevel (white top-left, cool shade bottom-right)
+      float hi = clamp(lit * 2.2, 0., 1.), lo = clamp(-lit * 2.2, 0., 1.);
+      vec3 c = mix(vec3(.93, .97, 1.), vec3(.18, .42, .82), lo);
+      float inner = smoothstep(.55, .7, blurC) - smoothstep(.7, .9, blurC);
+      float al = .07 + rim * (.55 * hi + .38 * lo) + spec * .9 + inner * .06 + sheen;
+      c = mix(c, vec3(1.), clamp(spec + sheen * 2. + hi * .5, 0., 1.));
       if (d > 0.) {
-        // the water itself is real (jQuery ripples refracting a water texture, behind this canvas): here only glass, bubbles and the waterline
-        float line = 1. - smoothstep(0., .01, d);
-        c = vec3(1.) * (.9 + .1 * diff) + spec;
-        al = .06 + .35 * rim * (.5 + .5 * diff) + spec * .6 + line * .85;
-        c = mix(c, vec3(1.), line);
+        // under the waterline the jQuery water (behind this canvas) shows through; keep only the glass edges
+        al = rim * (.6 * hi + .3 * lo) + spec * .8 + sheen * .5;
+        c = mix(mix(vec3(.9, .96, 1.), uW1 * .55, lo), vec3(1.), spec);
+        float line = 1. - smoothstep(0., .006, d);
+        c = mix(c, vec3(1.), line); al = max(al, line * .9);
+        float shd = smoothstep(.004, .010, d) - smoothstep(.010, .022, d);
+        al += shd * .10; c = mix(c, uW1 * .5, shd);
       } else if (d > -topH) {
-        // top face of the liquid: lighter, reflective, ripples catch the light
-        float k = -d / topH;
-        vec3 top = mix(uW2 * 1.15 + .12, uW2 * .95, k);
-        top += pow(clamp(.5 + .5 * slope, 0., 1.), 4.) * .45 + .25 * pow(1. - k, 6.);
-        c = mix(top, c, smoothstep(.75, 1., k)); al = mix(.92, al, smoothstep(.75, 1., k));
+        float kk = -d / topH;
+        vec3 top = mix(uW2 * 1.1 + .15, uW2, kk) + pow(clamp(.5 + .5 * slope, 0., 1.), 4.) * .35;
+        c = mix(top, c, smoothstep(.6, 1., kk)); al = mix(.75, al, smoothstep(.6, 1., kk));
       }
       col = vec4(c, clamp(al, 0., 1.) * a);
-    } else if (side > .5) {
-      vec3 sc = mix(vec3(.62, .8, 1.), vec3(.22, .46, .86), sideK);
-      if (uv.y < surf) sc = mix(uW2 * .9, uW1 * .7, sideK);
-      col = vec4(sc, .62 * (1. - sideK * .45));
+    } else if (cov > .5) {
+      // the glass thickness: see-through, a bright edge at the front and a fine line at the back
+      float fy = uv.y - ex.y * 28. * k;
+      vec3 sc = mix(vec3(.9, .96, 1.), vec3(.55, .74, .97), k);
+      float sa = mix(.30, .14, k);
+      if (fy < surf) { sc = mix(uW2, uW1 * .85, k); sa = mix(.62, .42, k); }
+      float front = 1. - smoothstep(0., .09, k), back = smoothstep(.86, .97, k) * (1. - smoothstep(.97, 1., k));
+      sc = mix(sc, vec3(1.), front * .8); sa = max(sa, front * .75);
+      sa += back * .18;
+      col = vec4(sc, sa);
+    } else {
+      // soft shadow cast on the sky
+      float sh = texture2D(uShadow, uv - vec2(.03, -.085)).r;
+      col = vec4(vec3(.04, .18, .42), sh * .16);
     }
     gl_FragColor = vec4(col.rgb * col.a, col.a);
   }` });
@@ -708,14 +803,15 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), tagMat));
 async function buildTagline() {
   try { await document.fonts.load('900 200px Inter'); } catch (e) {}
   const W = 2048, H = 900, mk = blur => {
+    blur = blur === true ? 9 : blur || 0;
     const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     g.font = '900 380px Inter, Pretendard, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '-20px';
-    if (blur) g.filter = 'blur(9px)';
+    if (blur) g.filter = `blur(${blur}px)`;
     g.fillText('FILL IT.', W / 2, 390); g.fillText('ENJOY IT.', W / 2, 760);
     const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
   };
-  tagU.uMask.value = mk(false); tagU.uBlur.value = mk(true); tagU.uReady.value = 1;
+  tagU.uMask.value = mk(false); tagU.uBlur.value = mk(true); tagU.uShadow.value = mk(34); tagU.uReady.value = 1;
   // text mask (white letters on transparent) for the real-water layer
   const mc = document.createElement('canvas'); mc.width = W; mc.height = H; const mg = mc.getContext('2d');
   mg.fillStyle = '#fff'; mg.textAlign = 'center'; mg.font = '900 380px Inter, Pretendard, sans-serif'; if ('letterSpacing' in mg) mg.letterSpacing = '-20px';
@@ -779,6 +875,8 @@ function radialTex(stops, size = 256) {
 }
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.3), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(20,50,100,.38)'], [.5, 'rgba(20,50,100,.12)'], [1, 'rgba(20,50,100,0)']]), transparent: true, depthWrite: false }));
 shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.04; root.add(shadow);
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.6), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(255,255,255,.55)'], [.45, 'rgba(255,255,255,.18)'], [1, 'rgba(255,255,255,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+pool.rotation.x = -Math.PI / 2; pool.position.y = -1.045; pool.renderOrder = -1; root.add(pool);
 
 /* ───────── loading ───────── */
 const loader = new GLTFLoader();
@@ -979,8 +1077,34 @@ function liquidColor() {
 /* ───────── step UI ───────── */
 const guide = document.getElementById('guide');
 const railBtns = [...document.querySelectorAll('#rail button')];
+const heroEl = document.getElementById('top');
 let lastStep = -1, lastMode = -1;
 state.guide = +(new URLSearchParams(location.search).get('guide') || 1);
+const PIC = [
+  // 01 고르기: three bottles, the chosen one hops up
+  `<svg viewBox="0 0 80 80"><g class="p1a"><path d="M10 66V44l4-6v-6h6v6l4 6v22z"/><rect x="12" y="52" width="10" height="12" rx="1.5" class="lq" style="opacity:.55"/></g>
+   <g class="p1b"><path d="M31 66V40l4-7v-9h10v9l4 7v26z"/><rect x="33.5" y="46" width="13" height="17.5" rx="2" class="lq"/><path d="M36 18l2.5 3 5-6" class="tick"/></g>
+   <g class="p1a"><path d="M56 66V44l4-6v-6h6v6l4 6v22z"/><rect x="58" y="52" width="10" height="12" rx="1.5" class="lq" style="opacity:.55"/></g>
+   <path d="M6 68h68" class="thin"/></svg>`,
+  // 02 채우기: drops fall, water rises to the MAX line
+  `<svg viewBox="0 0 80 80"><defs><clipPath id="pc2"><rect x="25" y="18" width="30" height="50" rx="6"/></clipPath></defs>
+   <g clip-path="url(#pc2)"><rect x="20" y="30" width="40" height="40" class="lq p2w"/></g>
+   <rect x="25" y="18" width="30" height="50" rx="6"/><path d="M18 31h44" class="max"/><text x="64" y="29" class="maxt">MAX</text>
+   <path d="M40 2c3 4 4.5 6.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2 1.5-4.5 4.5-8.5z" class="p2d lqf"/></svg>`,
+  // 03 결합하기: the tank slides in and clicks onto the device
+  `<svg viewBox="0 0 80 80"><rect x="41" y="14" width="27" height="54" rx="6" class="dev"/><path d="M58 30v20" class="thin"/>
+   <g class="p3t"><rect x="15" y="14" width="25" height="54" rx="6"/><rect x="18" y="46" width="19" height="19" rx="3" class="lq"/></g>
+   <g class="p3c"><path d="M40.5 8v-5M33 10l-3-4M48 10l3-4"/></g><g class="p3c"><path d="M40.5 74v5M33 72l-3 4M48 72l3 4"/></g></svg>`,
+  // 04 즐기기: bubbles rise in the tank, a soft puff on top
+  `<svg viewBox="0 0 80 80"><rect x="16" y="22" width="22" height="48" rx="5"/><rect x="38" y="22" width="25" height="48" rx="5" class="dev"/>
+   <rect x="19" y="44" width="16" height="23" rx="3" class="lq"/>
+   <circle cx="24" cy="62" r="2.4" class="b b1"/><circle cx="30" cy="64" r="1.8" class="b b2"/><circle cx="27" cy="60" r="1.4" class="b b3"/>
+   <path d="M22 22l-3-9h8" class="thin"/><circle cx="22" cy="8" r="4" class="pf pf1"/><circle cx="31" cy="5" r="3" class="pf pf2"/><circle cx="14" cy="5" r="2.6" class="pf pf3"/></svg>`];
+const ICO = [
+  '<svg viewBox="0 0 20 20"><path d="M7 18V10l2-3V3h2v4l2 3v8z"/></svg>',
+  '<svg viewBox="0 0 20 20"><path d="M10 2c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>',
+  '<svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="6" height="13" rx="1.5"/><rect x="11.5" y="4" width="6" height="13" rx="1.5"/><path d="M10 1.5v2"/></svg>',
+  '<svg viewBox="0 0 20 20"><circle cx="7" cy="13" r="2.5"/><circle cx="13" cy="8" r="2"/><circle cx="9" cy="5" r="1.3"/></svg>'];
 const HEAD = `<div class="g-head"><img class="g-logo" src="img/logo.png" alt="PEAKBAR"><span class="g-label">H2O 사용법</span><span class="g-auto"><i></i>자동 재생</span></div>`;
 const val = (v, m) => typeof v === 'function' ? v(m) : Array.isArray(v) ? v[0] : v;
 function showStep(i) {
@@ -988,17 +1112,18 @@ function showStep(i) {
   const desc = val(s.desc, m), chips = `<div class="chips">${s.chips(m).join('')}</div>`;
   guide.className = 'guide v' + state.guide;
   if (state.guide === 2) {
-    guide.innerHTML = `<div class="g-card">${HEAD}<ol class="g-list"><span class="line" id="gLine"></span>${STEPS.map((t, k) => `<li class="${k < i ? 'done' : k === i ? 'on' : ''}"><span class="n">${k < i ? '✓' : k + 1}</span><div><b>${t.title}</b>${k === i ? `<div class="more swap"><p class="g-desc">${desc}</p>${chips}</div>` : ''}</div></li>`).join('')}</ol></div>`;
+    guide.innerHTML = `<div class="g-card">${HEAD}<ol class="g-list"><span class="line" id="gLine"></span>${STEPS.map((t, k) => `<li class="${k < i ? 'done' : k === i ? 'on' : ''}"><span class="n">${k < i ? '✓' : k + 1}</span><div><b>${t.title}</b>${k === i ? `<div class="more swap"><div class="g-pic sm" style="--dc:${DRINKS[m].css}">${PIC[i]}</div><p class="g-desc">${desc}</p>${chips}</div>` : ''}</div></li>`).join('')}</ol></div>`;
     const items = guide.querySelectorAll('li'); const line = guide.querySelector('#gLine');
     requestAnimationFrame(() => { const on = items[i]; line.style.height = (on.offsetTop + 14 - 14) + 'px'; });
   } else if (state.guide === 3) {
-    guide.innerHTML = `<div class="g-cap">${HEAD}<div class="swap"><span class="g-pill">STEP ${n} <span>/ 04</span></span><h3 class="g-line">${s.title}</h3><p class="g-desc">${desc}</p>${chips}</div></div>`;
+    guide.innerHTML = `<div class="g-cap">${HEAD}<div class="swap"><span class="g-pill">STEP ${n} <span>/ 04</span></span><div class="g-main"><div class="g-pic" style="--dc:${DRINKS[m].css}">${PIC[i]}</div><h3 class="g-line">${s.title}</h3></div><p class="g-desc">${desc}</p>${chips}</div></div>`;
   } else {
-    guide.innerHTML = `<div class="g-card">${HEAD}<div class="swap"><div class="g-step">STEP ${n} <span>/ 04</span></div><h3 class="g-title">${s.title}</h3><p class="g-desc">${desc}</p>${chips}</div><div class="g-prog">${STEPS.map((t, k) => `<i class="${k < i ? 'done' : ''}"><b></b></i>`).join('')}</div></div>`;
+    guide.innerHTML = `<div class="g-card">${HEAD}<div class="swap g-main"><div class="g-pic" style="--dc:${DRINKS[m].css}">${PIC[i]}</div><div><div class="g-step">STEP ${n} <span>/ 04</span></div><h3 class="g-title">${s.title}</h3></div></div><p class="g-desc swap">${desc}</p><div class="swap">${chips}</div><div class="g-prog">${STEPS.map((t, k) => `<i class="${k < i ? 'done' : k === i ? 'on' : ''}"><span class="gi">${k < i ? '<svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg>' : ICO[k]}</span><em>${t.title}</em><u><b></b></u></i>`).join('')}</div></div>`;
   }
 }
 document.querySelectorAll('[data-guide]').forEach(b => b.onclick = () => { state.guide = +b.dataset.guide; document.querySelectorAll('[data-guide]').forEach(x => x.classList.toggle('on', x === b)); lastStep = -1; });
 document.querySelectorAll('[data-guide]').forEach(x => x.classList.toggle('on', +x.dataset.guide === state.guide));
+document.querySelectorAll('#rail .ri').forEach(e => e.innerHTML = ICO[+e.dataset.ico]);
 railBtns.forEach(b => b.onclick = () => { const i = +b.dataset.step; state.t0 = performance.now() / 1000 - T_STEP[i] - .01 - state.mode * LOOP; });
 
 /* ───────── helpers ───────── */
@@ -1028,6 +1153,7 @@ function resize() {
   camera.aspect = w / h;
   const phone = w < 760, tablet = w < 1080;
   camera.fov = phone ? 34 : 26; camera.position.set(0, .25, phone ? 9.2 : 9); camera.lookAt(0, phone ? -.25 : .05, 0); camera.updateProjectionMatrix();
+  pool.visible = !phone;
   stage = phone ? { x: 0, y: .74, s: .64 } : tablet ? { x: .72, y: -.06, s: .8 } : { x: 1.0, y: -.1, s: .86 };
 }
 addEventListener('resize', () => { resize(); tagRect(); }); resize();
@@ -1085,10 +1211,13 @@ function frame(now) {
   if (state.colorMode !== state.mode && (step > 0 || u > .26 || T < LOOP)) { state.colorMode = state.mode; liquidColor(); }
   if (step !== lastStep) { showStep(step); lastStep = step; }
   railBtns.forEach((b, i) => { b.classList.toggle('on', i === step); b.classList.toggle('done', i < step); b.querySelector('i').style.width = i === step ? (u * 100).toFixed(1) + '%' : ''; });
-  { const gb = guide.querySelectorAll('.g-prog i'); if (gb[step]) gb[step].firstChild.style.width = (u * 100).toFixed(1) + '%'; }
+  { const gb = guide.querySelectorAll('.g-prog i b'); if (gb[step]) gb[step].style.width = (u * 100).toFixed(1) + '%'; }
 
   mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
   root.position.set(stage.x, stage.y, 0); root.scale.setScalar(stage.s);
+  spot.target.position.set(stage.x, stage.y, 0); spot.position.set(stage.x + 1.2, 8, 7);
+  { v3.set(stage.x, stage.y + .2 * stage.s, 0).project(camera); const px = ((v3.x * .5 + .5) * 100).toFixed(1) + '%', py = ((-v3.y * .5 + .5) * 100).toFixed(1) + '%';
+    if (px !== heroEl._px || py !== heroEl._py) { heroEl._px = px; heroEl._py = py; heroEl.style.setProperty('--px', px); heroEl.style.setProperty('--py', py); } }
   root.rotation.set(mouse.y * .12, mouse.x * .35, 0);
   const bob = Math.sin(now / 900) * .035;
 
