@@ -89,13 +89,15 @@ def build_device(kind, out):
 
 SPOUT_TOP = 161          # rows of open spout above the cap top in cut/tank_open.png (tank photo scale)
 TANK_CAP = 1020          # cap top -> bottom, in device units (device body = 1000); measured on the kit photos
-def tank_views():
+KIT_DEV_S = 1.12         # kit: device shown 12% larger relative to the tank (same as the web's VER. A)
+def tank_views(cap_units=None):
+    cap_units = int(round(cap_units or TANK_CAP))
     """open-spout tank (spout composited from the official kit photo onto the tank photo)"""
     t = rgba(f'{CUT}/tank_open.png'); h0, w0 = t.shape[:2]
-    s = TANK_CAP / (h0 - SPOUT_TOP); TH = round(h0 * s)
+    s = cap_units / (h0 - SPOUT_TOP); TH = round(h0 * s)
     t = cv2.resize(t, (round(w0 * s), TH), interpolation=cv2.INTER_AREA); t[..., 3] = smooth_mask(t[..., 3], 3)
     m = t[..., 3] > 127; xs = np.where(m[int(TH * .6)])[0]; bx0, bx1 = xs.min(), xs.max(); bw = bx1 - bx0 + 1
-    cap = TH - TANK_CAP
+    cap = TH - cap_units
     front = t
     # side: glass body + the spout seen end-on (a tube band rising above the cap, centred in depth)
     side = np.zeros((TH, bw, 4), np.float32); side[cap:] = t[cap:, bx0:bx1 + 1]
@@ -129,7 +131,7 @@ def build_kit(kind, out, dev):
     """tank docks on the device's left (connector) face, bottoms aligned, centred in depth; spout open (up-left)"""
     os.makedirs(out, exist_ok=True)
     F, S, B, T, Bo = dev
-    tf, ts, tb, tt, tbo, (bx0, bx1), TH, cap = tank_views(); bw = bx1 - bx0 + 1; Wt = tf.shape[1]
+    tf, ts, tb, tt, tbo, (bx0, bx1), TH, cap = tank_views(TANK_CAP / KIT_DEV_S); bw = bx1 - bx0 + 1; Wt = tf.shape[1]
     up = TH - H                                       # device top in the kit canvas
     Wk = bx0 + bw + WF                                # spout tip may reach left of the tank body
     Wk = max(Wk, Wt)
@@ -140,6 +142,15 @@ def build_kit(kind, out, dev):
     top = canvas([(tt, 0, (D - bw) / 2), (T, bx0 + bw, 0)], Wk, D)
     bottom = canvas([(tbo, bx0, (D - bw) / 2), (Bo, bx0 + bw, 0)], Wk, D)
     for n, c in [('front', front), ('side', side), ('back', back), ('top', top), ('bottom', bottom)]: save(c, f'{out}/{n}.png')
+    # geometry for smoothing / re-texturing / the web (canvas px; Matter Lab centres the bbox and scales height to 2)
+    a = np.asarray(Image.open(f'{CUT}/../cut/tank_open.png') if False else front)
+    m = tf[..., 3] > 127; red = (tf[..., 0] > 180) & (tf[..., 1] < 90) & (tf[..., 2] < 90) & m
+    maxrow = int(np.argmax(red.sum(1))); dark = (tf[..., :3].max(2) < 60) & m
+    base = int(np.where(dark[:, bx0:bx1].mean(1) > .5)[0].min())
+    ys, xs = np.where(m); tip = (int(xs[ys == ys.min()].mean()), int(ys.min()))
+    import json
+    json.dump({'TH': TH, 'Wk': Wk, 'up': up, 'cap': cap, 'bx0': int(bx0), 'bx1': int(bx1), 'dev_x0': int(bx0 + bw), 'WF': WF, 'D': D, 'RC': RC, 'max_row': int(maxrow), 'base_row': int(base), 'tip': [int(tip[0]), int(tip[1])], 'bw': int(bw), 'TH': int(TH), 'up': int(up), 'cap': int(cap), 'Wk': int(Wk)},
+              open(f'{out}/geom.json', 'w'))
 
 if __name__ == '__main__':
     R = sys.argv[1] if len(sys.argv) > 1 else 'matterlab/inputs'

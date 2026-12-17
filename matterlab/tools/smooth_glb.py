@@ -83,8 +83,12 @@ def run(src, dst, parts, keep_above=None, maxmove=.09, maxpx=2048, q=86):
 U = 2 / 1261
 DEVICE = [(0.0, .352, .287, .166, -1.0, 1.0, .05)]
 TANK_BODY = (-.333 + 197 * U, 118.5 * U, 118.5 * U, 85 * U, -1.0, 1 - 2 * 241 / 1261, .03)
-KIT = [(-.217, 118.5 * U, 118.5 * U, 85 * U, -1.0, 1 - 2 * 241 / 1261, .03),
-       ((492 - 334) * U, 176 * U, 143.5 * U, 83 * U, -1.0, 1 - 2 * 261 / 1261, .05 * 1000 / 1261)]
+def kit_parts(geom_json):
+    import json; g = json.load(open(geom_json)); Uk = 2 / g['TH']; cx = g['Wk'] / 2
+    tank = ((g['bx0'] + g['bx1']) / 2 - cx) * Uk; dev = (g['dev_x0'] + g['WF'] / 2 - cx) * Uk
+    return [(tank, g['bw'] / 2 * Uk, g['bw'] / 2 * Uk, .36 * g['bw'] * Uk, -1.0, 1 - 2 * g['cap'] / g['TH'], .03),
+            (dev, g['WF'] / 2 * Uk, g['D'] / 2 * Uk, g['RC'] * Uk, -1.0, 1 - 2 * g['up'] / g['TH'], .05 * 1000 / g['TH'])]
+KIT = kit_parts('matterlab/inputs/ice_kit/geom.json')
 if __name__ == '__main__':
     W = 'matterlab/out/'; O = sys.argv[1] if len(sys.argv) > 1 else 'matterlab/out/smooth/'
     for n in ['ice_device', 'clear_device']: run(W + n + '.glb', O + n + '.glb', DEVICE)

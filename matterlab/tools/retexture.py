@@ -186,12 +186,13 @@ def device(kind, src, dst):
     write_glb(dst, [dict(pos=P3[vi], nrm=N[vi], uv=uv, idx=tri, material=0)], [img], [mat_from(j['materials'][0], 0)])
     return pan
 
-U = 2 / 1261; KDX = (492 - 334) * U; KTOP = 1 - 2 * 261 / 1261; KS = 1 / ((KTOP + 1) / 2)   # kit device part: centre x, top y, scale to device units
+_g = json.load(open('matterlab/inputs/ice_kit/geom.json'))
+U = 2 / _g['TH']; KDX = (_g['dev_x0'] + _g['WF'] / 2 - _g['Wk'] / 2) * U; KTOP = 1 - 2 * _g['up'] / _g['TH']; KS = 1 / ((KTOP + 1) / 2)   # kit device part: centre x, top y, scale to device units
 def kit(kind, src, dst):
     j, bin_ = load(src); pr = j['meshes'][0]['primitives'][0]
     P3 = acc(j, bin_, pr['attributes']['POSITION']).astype(np.float64); N = acc(j, bin_, pr['attributes']['NORMAL']); UV0 = acc(j, bin_, pr['attributes']['TEXCOORD_0']); I = acc(j, bin_, pr['indices']).astype(np.int64)
     tri = I.reshape(-1, 3); cen = P3[tri].mean(1)
-    seam = KDX - 176 * U
+    seam = KDX - _g['WF'] / 2 * U
     dev = (cen[:, 0] > seam + .004) & (cen[:, 1] < KTOP + .002)
     ymid = (KTOP - 1) / 2
     to_local = lambda p: np.stack([(p[:, 0] - KDX) * KS, (p[:, 1] - ymid) * KS, p[:, 2] * KS], 1)

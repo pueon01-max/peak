@@ -17,10 +17,11 @@ async def main():
             # clean RGBA inputs: turn off shadow / floor-reflection removal so glass bottoms and black bases stay
             for k in ['front', 'side', 'top', 'back', 'bottom']:
                 await pg.set_input_files('#objIn-' + k, f'{IN}/{name}/{k}.png'); await pg.wait_for_timeout(1500)
-                await pg.click('#objSlot-' + k); await pg.wait_for_timeout(600)
+                await pg.wait_for_function(f"!['loading','analyzing','empty'].includes(document.getElementById('objSlot-{k}').dataset.status)", timeout=180000)
+                await pg.click('#objSlot-' + k, timeout=120000); await pg.wait_for_timeout(600)
                 await pg.evaluate("()=>{for(const id of ['segShadow','segRefl']){const e=document.getElementById(id);e.checked=false;e.dispatchEvent(new Event('change'))}}"); await pg.wait_for_timeout(900)
                 print(name, k, await pg.evaluate("document.getElementById('segInfo').textContent"), flush=True)
-                await pg.click('#segApply'); await pg.wait_for_timeout(1500)
+                await pg.click('#segApply', timeout=120000); await pg.wait_for_timeout(1500)
             await pg.wait_for_timeout(2000)
             await pg.wait_for_function("document.getElementById('objBusy').hidden", timeout=900000)
             print(name, 'built', await pg.evaluate("document.getElementById('objStatus').textContent"), flush=True)
