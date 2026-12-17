@@ -704,7 +704,7 @@ B.led.position.x = 0.351 + KIT.devX + .0025; B.led.position.y = PANEL.y + KIT.de
 B.kit.add(B.led, B.bubbles, B.puffs); verB.add(B.kit);
 
 /* ───────── state / product swap ───────── */
-const state = { product: 'ice', ver: 'a', t0: performance.now() / 1000, paused: false, manualT: null, mode: 0, ready: false };
+const state = { product: 'ice', ver: 'a', t0: performance.now() / 1000, paused: false, manualT: null, mode: 0, colorMode: 0, ready: false };
 const tagfill = document.getElementById('tagfill');
 let cur = { device: null, kit: null };
 async function setProduct(p) {
@@ -722,7 +722,7 @@ async function setProduct(p) {
     cur.kit = prepBody(kit.clone(true)); cur.kit.scale.setScalar(TANK_S); B.kit.add(cur.kit);
   }
   liquidColor();
-  if (!state.ready) { state.ready = true; document.getElementById('loader').style.opacity = 0; }
+  if (!state.ready) { state.ready = true; const L = document.getElementById('loader'); L.style.opacity = 0; setTimeout(() => L.style.display = 'none', 600); }
 }
 async function setVer(v) {
   state.ver = v;
@@ -733,8 +733,8 @@ async function setVer(v) {
 }
 document.querySelectorAll('[data-product]').forEach(b => b.onclick = () => setProduct(b.dataset.product));
 document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => setVer(b.dataset.ver));
-function liquidColor() { // mode 0 = water + liquid (pale), mode 1 = drink (coffee)
-  const drink = state.mode === 1;
+function liquidColor() { // mode 0 = water + liquid, mode 1 = drink (coffee)
+  const drink = state.colorMode === 1;
   liquidMat.color.set(drink ? 0x8a4f22 : 0x2f8fff); liquidMat.emissive.set(drink ? 0x4a2006 : 0x1a78e6); liquidMat.opacity = drink ? .82 : .72;
   A.stream.material.color.copy(liquidMat.color); A.stream.material.emissive.copy(liquidMat.emissive);
 }
@@ -791,9 +791,11 @@ function frame(now) {
   const T = state.manualT ?? (now / 1000 - state.t0);
   const loopN = Math.floor(T / LOOP), t = T - loopN * LOOP;
   const mode = ((loopN % 2) + 2) % 2;
-  if (mode !== state.mode) { state.mode = mode; liquidColor(); lastStep = -1; }
+  if (mode !== state.mode) { state.mode = mode; lastStep = -1; }
   let step = 0; for (let i = 0; i < STEPS.length; i++) if (t >= T_STEP[i]) step = i;
   const u = (t - T_STEP[step]) / STEPS[step].dur;              // 0..1 inside the step
+  // switch the liquid (water mix ↔ drink) only once the tank has been emptied at the start of a loop
+  if (state.colorMode !== state.mode && (step > 0 || u > .26 || T < LOOP)) { state.colorMode = state.mode; liquidColor(); }
   if (step !== lastStep) { showStep(step); lastStep = step; }
   railBtns.forEach((b, i) => { b.classList.toggle('on', i === step); b.classList.toggle('done', i < step); b.querySelector('i').style.width = i === step ? (u * 100).toFixed(1) + '%' : ''; });
 
