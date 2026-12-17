@@ -577,7 +577,7 @@ const LOOP = STEPS.reduce((a, s) => a + s.dur, 0);
    tank   : Matter Lab GLB is normalised to height 2 → ×1.261 (1261px tank canvas / 1000px device)  */
 const TANK_S = 1.261;
 const STREAM_TOP = 1.42;
-const TANK = { bodyX: -0.026, bodyW: 0.474, baseTop: -1.013, maxY: -0.644, tip: new THREE.Vector3(-0.36, 1.2, 0) };
+const TANK = { bodyX: -0.026, bodyW: 0.474, baseTop: -1.013, maxY: -0.644, tip: new THREE.Vector3(-0.39, 1.19, 0) };
 const DEV_S = 1.0;                                                    // device : tank exactly as the official kit photo (tank cap ≈ 1.02 × device height)
 const DOCK = new THREE.Vector3(-0.351 * DEV_S - 0.237 + 0.026, 0.261, 0);   // tank origin when docked on the device's left face (bottoms aligned)
 /* kit (VER. B): Matter Lab canvas 668×1261 px, proportions from the official kit photo; scene px→unit 0.002, bottom on the floor */
@@ -636,14 +636,38 @@ function prepGlass(obj) {
       transparent: true, opacity: 1, depthWrite: false, envMapIntensity: 1.4, side: THREE.FrontSide, emissive: 0xffffff, emissiveMap: src.map, emissiveIntensity: .32 });
     // glass is clear where the photo is light; the black base (GLB y < -0.80, measured on the tank photo) is drawn solid to the very bottom
     o.material.onBeforeCompile = sh => {
-      sh.vertexShader = 'varying float vTankY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vTankY = position.y;');
-      sh.fragmentShader = 'varying float vTankY;\n' + sh.fragmentShader
+      sh.vertexShader = 'varying float vTankY;\nvarying float vTankX;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vTankY = position.y; vTankX = position.x;');
+      sh.fragmentShader = 'varying float vTankY;\nvarying float vTankX;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (vTankY > 0.624 || (vTankX > 0.15 && vTankY > 0.5)) discard;')
         .replace('#include <map_fragment>', '#include <map_fragment>\n  float baseK = 1.0 - smoothstep(-0.815, -0.795, vTankY);\n  { float lumG = dot(diffuseColor.rgb, vec3(.299, .587, .114)); diffuseColor.a = mix(mix(1.0, .4, smoothstep(.05, .3, lumG)), 1.0, baseK); diffuseColor.rgb = mix(diffuseColor.rgb, min(diffuseColor.rgb, vec3(.035)), baseK); }')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= 1.0 - .9 * baseK;');
     };
     o.renderOrder = 5;
   });
   return obj;
+}
+
+/* open spout: glass tube + chrome hinge. axis measured on the official kit photo (tank GLB units):
+   hinge (0.154, 0.648) → tip (-0.300, 0.930), tube Ø ≈ 0.15 */
+function makeSpout() {
+  const g = new THREE.Group();
+  const H = new THREE.Vector3(.154, .655, 0), T = new THREE.Vector3(-.30, .93, 0);
+  const dir = T.clone().sub(H), len = dir.length(); dir.normalize();
+  const r = .074, mid = H.clone().add(T).multiplyScalar(.5);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  const glassO = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.8, transparent: true, opacity: .34, depthWrite: false });
+  const glassI = new THREE.MeshPhysicalMaterial({ color: 0xd6e2ee, roughness: .1, envMapIntensity: 1.2, transparent: true, opacity: .26, side: THREE.BackSide, depthWrite: false });
+  const rim = new THREE.MeshPhysicalMaterial({ color: 0xf4f8fc, roughness: .05, clearcoat: 1, envMapIntensity: 1.8, transparent: true, opacity: .75, depthWrite: false });
+  const outer = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 40, 1, true), glassO);
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(r * .78, r * .78, len * .98, 40, 1, true), glassI);
+  for (const m of [outer, inner]) { m.position.copy(mid); m.quaternion.copy(q); m.renderOrder = 6; g.add(m); }
+  for (const [p, s] of [[T, 1], [H.clone().addScaledVector(dir, .03), .96]]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r * .89 * s, r * .12, 12, 40), rim);
+    ring.position.copy(p); ring.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2)); ring.renderOrder = 6; g.add(ring);
+  }
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xcfd6de, metalness: .85, roughness: .22, envMapIntensity: 1.3 });
+  const hinge = new THREE.Mesh(new RoundedBoxGeometry(.2, .07, .2, 3, .025), chrome); hinge.position.set(.12, .652, 0); g.add(hinge);
+  const knuckle = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .22, 24), chrome); knuckle.rotation.x = Math.PI / 2; knuckle.position.set(.17, .69, 0); g.add(knuckle);
+  return g;
 }
 
 /* ───────── LED display (canvas texture, mirrors the real layout) ───────── */
@@ -745,13 +769,24 @@ async function setProduct(p) {
   document.getElementById('heroName').textContent = 'PEAKBAR H2O ' + p.toUpperCase();
   if (state.ver === 'a') {
     const [dev, tank] = await Promise.all([load(p + '_device'), load('tank')]);
-    if (!A.tankModel) { A.tankModel = prepGlass(tank.clone(true)); A.tankModel.scale.setScalar(TANK_S); A.tank.add(A.tankModel); }
+    if (!A.tankModel) { A.tankModel = prepGlass(tank.clone(true)); A.tankModel.scale.setScalar(TANK_S); A.tankModel.add(makeSpout()); A.tank.add(A.tankModel); }
     if (cur.device) A.device.remove(cur.device);
     cur.device = prepBody(dev.clone(true)); A.device.add(cur.device);
   } else {
     const kit = await load(p + '_kit');
     if (cur.kit) B.kit.remove(cur.kit);
     cur.kit = prepBody(kit.clone(true)); cur.kit.scale.setScalar(KIT.s); cur.kit.position.y = KIT.s - 1; B.kit.add(cur.kit);
+    // same clean glass spout as VER. A: hide the kit's visual-hull spout (tank part only) and add the measured one (tank canvas → kit canvas: x − 0.1927)
+    cur.kit.traverse(o => {
+      if (!o.isMesh) return; o.geometry.computeBoundingBox();
+      if (o.geometry.boundingBox.max.y < .9) return;                 // device part
+      o.material = o.material.clone();
+      o.material.onBeforeCompile = sh => {
+        sh.vertexShader = 'varying vec3 vKitP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vKitP = position;');
+        sh.fragmentShader = 'varying vec3 vKitP;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (vKitP.y > 0.624 || (vKitP.x > -0.06 && vKitP.y > 0.5)) discard;');
+      };
+    });
+    const sp = makeSpout(); sp.position.set(-.1927, -.024, 0); cur.kit.add(sp);
   }
   liquidColor();
   if (!state.ready) { state.ready = true; const L = document.getElementById('loader'); L.style.opacity = 0; setTimeout(() => L.style.display = 'none', 600); }
