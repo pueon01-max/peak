@@ -52,7 +52,7 @@ a{color:inherit;text-decoration:none}
 .nav .logo{height:20px;width:auto}
 .nav .links{display:flex;gap:4px;margin-left:12px}
 .nav .links a{font-size:13px;font-weight:500;padding:8px 12px;border-radius:var(--pill);color:var(--ink-2);transition:background .2s,color .2s}
-.nav .links a:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+@media (hover:hover){.nav .links a:hover{background:rgba(255,255,255,.6);color:var(--ink)}}
 .nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .badge19{width:30px;height:30px;border-radius:50%;border:2px solid var(--max);color:var(--max);font-size:11px;font-weight:800;display:grid;place-items:center;background:#fff}
 .seg{display:flex;padding:4px;border-radius:var(--pill);background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -161,12 +161,12 @@ a{color:inherit;text-decoration:none}
 .g-list .line{position:absolute;left:13px;top:14px;width:2px;height:0;background:var(--sky-0);transition:height .5s}
 .g-list li{position:relative;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:7px 0}
 .g-list .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#fff;border:1.5px solid rgba(12,16,22,.12);color:var(--ink-3);position:relative;z-index:1;transition:all .4s}
-.g-list li b{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--ink-3);line-height:28px;transition:all .4s}
+.g-list li > div > b{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--ink-3);line-height:28px;transition:all .4s}
 .g-list li .more{display:none}
 .g-list li.done .n{background:var(--ink);border-color:var(--ink);color:#fff}
-.g-list li.done b{color:var(--ink-2)}
+.g-list li.done > div > b{color:var(--ink-2)}
 .g-list li.on .n{background:var(--sky-0);border-color:var(--sky-0);color:#fff;box-shadow:0 0 0 5px rgba(42,134,255,.18)}
-.g-list li.on b{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:var(--ink);letter-spacing:-.045em;line-height:1.15}
+.g-list li.on > div > b{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:var(--ink);letter-spacing:-.045em;line-height:1.15}
 .g-list li.on .more{display:block}
 .g-list li.on .g-desc{margin-top:4px}
 .guide.v2 ~ .rail{display:none}
@@ -239,12 +239,12 @@ section.block{position:relative;padding:clamp(90px,12vw,160px) clamp(16px,4vw,64
 .folder .tablabel{position:absolute;left:66px;top:-12px;font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.85)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,32px)}
 .pcard{position:relative;background:#fff;border-radius:var(--r);padding:28px;display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:center;transform:rotate(var(--tilt,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 24px 50px -30px rgba(0,0,0,.5)}
-.pcard:hover{transform:rotate(0) translateY(-6px)}
+@media (hover:hover){.pcard:hover{transform:rotate(0) translateY(-6px)}}
 .pcard .shot{position:relative;aspect-ratio:3/4;border-radius:20px;display:grid;place-items:center;overflow:hidden}
 .pcard.ice .shot{background:radial-gradient(120% 90% at 50% 20%,#f4ffd6,#dff3a4 60%,#c9e87a)}
 .pcard.clear .shot{background:radial-gradient(120% 90% at 50% 20%,#fffdf6,#f1ebdc 60%,#e2d8c0)}
 .pcard .shot img{width:78%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pcard:hover .shot img{transform:translateY(-6px) rotate(-3deg)}
+@media (hover:hover){.pcard:hover .shot img{transform:translateY(-6px) rotate(-3deg)}}
 .pcard .kind{font-size:12px;font-weight:700;letter-spacing:.14em}
 .pcard.ice .kind{color:var(--lime-ink)} .pcard.clear .kind{color:var(--cream-ink)}
 .pcard h3{font-size:var(--t-h3);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:8px 0 10px;word-break:keep-all}
@@ -255,7 +255,7 @@ section.block{position:relative;padding:clamp(90px,12vw,160px) clamp(16px,4vw,64
 .pcard .price{font-size:22px;font-weight:800;letter-spacing:-.03em}
 .pcard .price small{font-size:12px;font-weight:600;color:var(--ink-3);margin-left:4px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:11px 16px;border-radius:var(--pill);background:var(--ink);color:#fff;transition:transform .25s}
-.btn:hover{transform:translateY(-2px)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .clip{position:absolute;top:-26px;right:34px;width:54px;height:70px;z-index:2;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
 .star{position:absolute;width:44px;height:44px;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));animation:spin 14s linear infinite}
@@ -329,7 +329,7 @@ section.block{position:relative;padding:clamp(90px,12vw,160px) clamp(16px,4vw,64
 .safe .txt p{color:rgba(255,255,255,.7);margin-top:12px;word-break:keep-all}
 .board{position:relative;border-radius:var(--r);background:#e9e4d8;padding:24px;min-height:360px;overflow:hidden}
 .pol{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45);transform:rotate(var(--r0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.pol:hover{transform:rotate(0) scale(1.04);z-index:3}
+@media (hover:hover){.pol:hover{transform:rotate(0) scale(1.04);z-index:3}}
 .pol img{width:100%;aspect-ratio:1;object-fit:cover}
 .pol span{position:absolute;left:12px;bottom:9px;font-size:11px;font-weight:600;color:var(--ink-2)}
 
@@ -355,6 +355,16 @@ footer .meta{margin-top:20px;font-size:12px;color:rgba(255,255,255,.45)}
 footer a.btn{background:#fff;color:var(--ink)}
 
 /* ───────── responsive ───────── */
+@media (min-width:761px) and (max-width:1099px) and (orientation:portrait){
+  .guide,.guide.v1,.guide.v2,.guide.v3{left:50%;right:auto;top:auto;bottom:calc(clamp(18px,4vh,40px) + 92px);transform:translateX(-50%);width:min(620px,calc(100% - 64px))}
+  .guide.v2{bottom:clamp(18px,4vh,40px)}
+  .guide.v1 .g-card{padding:22px 26px 20px}
+  .g-pic{width:84px;height:84px}
+  .guide.v1 .g-desc{margin-top:12px}
+  .guide.v3 .g-cap::before{inset:-40px -40px}
+  .heroinfo{top:84px}
+  .rail{width:calc(100% - 64px);max-width:620px}
+}
 @media (max-width:1080px){
   .nav .links{display:none}
   .guide{width:min(360px,42vw)}
@@ -692,7 +702,7 @@ const PANEL = { z: -0.026, w: 0.47, y: 0.004, h: 1.6 };              // display 
 /* ───────── renderer / scene ───────── */
 const canvas = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false;
 const scene = new THREE.Scene();
@@ -725,7 +735,10 @@ function surfAt(x, t) {
   return .011 * Math.sin(x * 9 - t * 1.7) + .006 * Math.sin(x * 17 + t * 2.4 + 1.3) + .0025 * Math.sin(x * 43 - t * 3.9)
     + water.s * (x - .5) - .02 * water.pk * Math.exp(-d * d / .0025) * (.75 + .25 * Math.sin(t * 18));
 }
-addEventListener('pointermove', e => { water.push += (e.movementX || 0) / innerWidth * .9; });
+const lastPX = {};
+addEventListener('pointerdown', e => { lastPX[e.pointerId] = e.clientX; });
+addEventListener('pointermove', e => { const p = lastPX[e.pointerId]; lastPX[e.pointerId] = e.clientX; if (p != null) water.push += (e.clientX - p) / innerWidth * .9; });
+addEventListener('pointerup', e => { delete lastPX[e.pointerId]; }); addEventListener('pointercancel', e => { delete lastPX[e.pointerId]; });
 const tagU = { uWave: { value: new THREE.Vector3() }, uMask: { value: null }, uBlur: { value: null }, uShadow: { value: null }, uRect: { value: new THREE.Vector4() }, uTime: { value: 0 }, uFill: { value: .3 },
   uW1: { value: new THREE.Color(0x1668e6) }, uW2: { value: new THREE.Color(0x8fd6ff) }, uTilt: { value: new THREE.Vector2() }, uReady: { value: 0 } };
 const tagMat = new THREE.ShaderMaterial({ uniforms: tagU, transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true,
@@ -819,9 +832,10 @@ async function buildTagline() {
   const url = mc.toDataURL(); tagWater.style.webkitMaskImage = tagWater.style.maskImage = `url(${url})`;
   try { await causticImg.decode(); } catch (e) {}
   tagRect(); setWaterTexture();
-  try { $(tagWater).ripples({ resolution: 384, dropRadius: 16, perturbance: .05, interactive: false }); waterOn = true; tagWater.classList.add('on'); } catch (e) { console.warn('ripples', e); }
+  waterShown = true; tagWater.classList.add('on');
+  try { $(tagWater).ripples({ resolution: 384, dropRadius: 16, perturbance: .05, interactive: false }); waterOn = true; } catch (e) { console.warn('ripples off, still water', e); }
 }
-const tagWater = document.getElementById('tagWater'); let waterOn = false, lastDrop = 0;
+const tagWater = document.getElementById('tagWater'); let waterOn = false, waterShown = false, lastDrop = 0;
 const causticImg = new Image(); causticImg.src = 'img/caustic.jpg';
 function waterTexture(w1, w2) {
   const W = 1024, H = 450, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -842,25 +856,29 @@ function setWaterTexture() {
   if (waterOn) $(tagWater).ripples('set', 'imageUrl', u); else tagWater.style.backgroundImage = `url(${u})`;
 }
 function updateWater(now, pourPx) {
-  if (!waterOn) return;
+  if (!waterShown) return;
   const r = tagRect.box; if (!r) return;
   const t = tagU.uTime.value, lvl = tagU.uFill.value, pts = [];
   for (let i = 0; i <= 64; i++) { const x = i / 64; pts.push(`${(x * 100).toFixed(2)}% ${((1 - (lvl + surfAt(x, t))) * 100).toFixed(2)}%`); }
-  tagWater.style.clipPath = `polygon(${pts.join(',')}, 100% 100%, 0% 100%)`;
+  tagWater.style.clipPath = tagWater.style.webkitClipPath = `polygon(${pts.join(',')}, 100% 100%, 0% 100%)`;
+  if (!waterOn) return;
   const yS = (1 - lvl) * r.h;
   if (pourPx >= 0 && pourPx <= 1 && now - lastDrop > 90) { lastDrop = now; $(tagWater).ripples('drop', pourPx * r.w, yS + 6, 26, .06); }
   else if (now - lastDrop > 420) { lastDrop = now; $(tagWater).ripples('drop', Math.random() * r.w, yS + Math.random() * (r.h - yS), 18, .018); }
 }
-addEventListener('pointermove', e => {
-  if (!waterOn || !tagRect.box) return; const r = tagRect.box, x = e.clientX - r.x, y = e.clientY - r.y;
-  if (x > 0 && y > 0 && x < r.w && y < r.h && y > (1 - tagU.uFill.value) * r.h) $(tagWater).ripples('drop', x, y, 12, .035);
-});
+const touchDrop = (e, rad, k) => {
+  if (!waterOn || !tagRect.box) return; const b = canvas.getBoundingClientRect(), r = tagRect.box, x = e.clientX - b.left - r.cx, y = e.clientY - b.top - r.cy;
+  if (x > 0 && y > 0 && x < r.w && y < r.h && y > (1 - tagU.uFill.value) * r.h) $(tagWater).ripples('drop', x, y, rad, k);
+};
+addEventListener('pointermove', e => touchDrop(e, 12, .035));
+addEventListener('pointerdown', e => touchDrop(e, 22, .08));
 function tagRect() {
-  const w = canvas.clientWidth, h = canvas.clientHeight, pr = renderer.getPixelRatio(), phone = w < 760;
-  const rw = phone ? w * 1.02 : Math.min(w * .62, 1240), rh = rw * 900 / 2048;
-  const cx = phone ? w / 2 : w * .66, cy = phone ? h * .30 : h * .5;     // css px, y from top
+  const w = canvas.clientWidth, h = canvas.clientHeight, pr = renderer.getPixelRatio(), phone = LAYOUT === 'phone', tabP = LAYOUT === 'tabP';
+  const rw = phone ? w * 1.02 : tabP ? w * .94 : Math.min(w * .62, 1240), rh = rw * 900 / 2048;
+  let cx = phone || tabP ? w / 2 : w * .66, cy = phone ? h * .30 : h * .5;     // css px, y from top
+  if (tabP) { v3.set(stage.x, stage.y + .05, 0).project(camera); cy = (-v3.y * .5 + .5) * h; }
   tagU.uRect.value.set((cx - rw / 2) * pr, (h - cy - rh / 2) * pr, rw * pr, rh * pr);
-  const hero = canvas.getBoundingClientRect(); tagRect.box = { x: hero.left + cx - rw / 2, y: hero.top + cy - rh / 2, w: rw, h: rh };
+  tagRect.box = { cx: cx - rw / 2, cy: cy - rh / 2, w: rw, h: rh };
   Object.assign(tagWater.style, { left: (cx - rw / 2) + 'px', top: (cy - rh / 2) + 'px', width: rw + 'px', height: rh + 'px' });
   if (waterOn) $(tagWater).ripples('updateSize');
 }
@@ -1148,13 +1166,18 @@ function place(el, obj, local, show, dx = 0, dy = 0) {
 
 /* layout: product sits right of the step panel on wide screens, above the card on phones */
 let stage = { x: 0, y: 0, z: 0, s: 1 };
+let LAYOUT = 'desk';
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  const phone = w < 760, tablet = w < 1080;
-  camera.fov = phone ? 34 : 26; camera.position.set(0, .25, phone ? 9.2 : 9); camera.lookAt(0, phone ? -.25 : .05, 0); camera.updateProjectionMatrix();
-  pool.visible = !phone;
-  stage = phone ? { x: 0, y: .74, s: .64 } : tablet ? { x: .72, y: -.06, s: .8 } : { x: 1.0, y: -.1, s: .86 };
+  const phone = w < 760, tabP = !phone && w < 1100 && h > w * 1.05, tablet = w < 1080;
+  LAYOUT = phone ? 'phone' : tabP ? 'tabP' : tablet ? 'tab' : 'desk';
+  heroEl.dataset.layout = LAYOUT;
+  camera.fov = phone ? 34 : tabP ? 30 : 26; camera.position.set(0, .25, phone ? 9.2 : 9); camera.lookAt(0, phone ? -.25 : tabP ? 0 : .05, 0); camera.updateProjectionMatrix();
+  pool.visible = !phone && !tabP;
+  // short, wide screens (iPad landscape) get a slightly smaller product so the pour and the spout stay in frame
+  const short = !phone && !tabP && w / h < 1.5 ? .94 : 1;
+  stage = phone ? { x: 0, y: .74, s: .64 } : tabP ? { x: 0, y: .56, s: .74 } : tablet ? { x: .72, y: -.06, s: .8 * short } : { x: 1.0, y: -.1, s: .86 * short };
 }
 addEventListener('resize', () => { resize(); tagRect(); }); resize();
 /* pointer parallax */
@@ -1174,7 +1197,7 @@ async function loadDrinks() {
 }
 const _t = new THREE.Vector3();
 function updateDrinks(step, u, now, T) {
-  const n = DRINKS.length, m = state.mode, gap = stage.s < .7 ? .46 : .6, x0 = -(n - 1) / 2 * gap - .08;
+  const n = DRINKS.length, m = state.mode, gap = stage.s < .7 || LAYOUT === 'tabP' ? .46 : .6, x0 = -(n - 1) / 2 * gap - .08;
   const streamObj = state.ver === 'a' ? A.tank : B.kit;
   const lipLocal = state.ver === 'a' ? _t.set(TANK.bodyX + .02, STREAM_TOP, 0) : _t.set(KIT.tankX + .02, STREAM_TOP, 0);
   streamObj.updateMatrixWorld(); const target = streamObj.localToWorld(lipLocal.clone()); DR.worldToLocal(target);
