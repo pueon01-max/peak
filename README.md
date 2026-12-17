@@ -30,7 +30,7 @@
 | `img/` | 공식몰 제품 누끼, 라이프스타일 사진, 로고 |
 | `matterlab/inputs/<모델>/` | Matter Lab에 넣은 5컷 (front · side · top · bottom · back, 투명 PNG) |
 | `matterlab/cut/` | 5컷의 재료: 제품 사진 누끼, 360° 렌더에서 뽑은 디스플레이·로고·뒷면, 흡입구를 연 탱크 합성본 |
-| `matterlab/tools/` | 5컷 만들기(`build_inputs.py`), Matter Lab 자동 내보내기(`ml_export.py`), GLB 텍스처 압축(`glb_pack.py`) |
+| `matterlab/tools/` | 5컷 만들기(`build_inputs.py`), Matter Lab 자동 내보내기(`ml_export.py`), 굴곡 펴기 + 텍스처 압축(`smooth_glb.py`) |
 | `matterlab/settings.json` | 재질 값과 측정한 비율 |
 
 ## 3D 비율은 이렇게 맞췄어요
@@ -39,13 +39,14 @@
   - 로고 면 폭/높이 **0.352**, 디스플레이 면 폭/높이 **0.287**, 단면 모서리 반경 **0.083**
 - 정면은 제품 사진, 옆면(디스플레이)·뒷면은 360° 렌더의 정면 프레임을 똑바로 세운 뒤 바디 색만 제품 사진 색으로 바꿨어요.
 - 워터탱크 흡입구는 **열린 상태**로 모델링했어요. 공식 키트 사진의 열린 흡입구를 탱크 사진에 합성했어요.
+- Matter Lab은 사진 윤곽을 교차해서 부피를 만들어서 면에 미세한 굴곡이 남아요. 그래서 실측 비율로 만든 둥근 사각 기둥(디바이스 모서리 반경 0.083H, 위아래 모서리 0.025H)에 표면을 맞춰 평평하게 폈어요.
 - 모든 컷은 투명 PNG라서 Matter Lab이 윤곽을 그대로 써요. 유리 탱크 아래쪽이 바닥 반사로 잘리지 않게 '그림자 제거 · 바닥 반사 제거'를 꺼두었어요.
 
 ## 3D를 다시 만들 때
 
 1. `python3 matterlab/tools/build_inputs.py` → `matterlab/inputs/` 5컷이 다시 만들어져요.
 2. Matter Lab을 로컬 서버(8766 포트)로 띄운 뒤 `python3 matterlab/tools/ml_export.py` → `matterlab/out/`에 GLB가 나와요. 손으로 할 때는 4컷 → 3D 오브제 탭에 5장을 넣고, 각 사진의 윤곽 편집에서 '그림자 제거'와 '바닥 반사 제거'를 끈 다음 생성하면 돼요.
-3. `python3 matterlab/tools/glb_pack.py matterlab/out/tank.glb models/tank.glb`처럼 텍스처를 줄여서 `models/`에 넣어요.
+3. `python3 matterlab/tools/smooth_glb.py` → Matter Lab 결과의 울퉁불퉁한 면을 실측한 모양(둥근 사각 기둥)에 맞춰 평평하게 펴고, 텍스처를 줄여서 `models/`에 넣어요. Matter Lab의 메시·UV·텍스처는 그대로 두고 점 위치만 옮겨요. 흡입구와 캡은 그대로 둬요.
 
 ## 내 컴퓨터에서 열기
 
