@@ -1,0 +1,7 @@
+{
+  "note": "Matter Lab '4컷 → 3D 오브제' 설정. 모든 컷은 투명 PNG, 윤곽 편집에서 '그림자 제거'와 '바닥 반사 제거'를 끈 상태로 생성",
+  "device (ice_device, clear_device, ice_kit, clear_kit)": { "material": "original (원본)", "roughness": 0.34, "clearcoat": 0.55, "envMapIntensity": 1.0, "keep": 0.7, "logo": 1.1, "emboss": 0.2, "rim": 0.12 },
+  "tank": { "material": "glass (글라스)", "transmission": 1, "thickness": 0.6, "ior": 1.5, "roughness": 0.02, "envMapIntensity": 1.5, "keep": 0.45, "logo": 1.1, "rim": 0.4, "film": 0.2, "iridescence": 0.05, "dispersion": 2 },
+  "proportions": { "logo_face_w_over_h": 0.352, "display_face_w_over_h": 0.287, "corner_radius_over_h": 0.083, "tank_body_w_over_h": 0.232, "tank_cap_to_bottom_over_device_h": 1.02, "source": "픽바 공식몰 스펙 360° 렌더(spec_img.gif) 프레임별 폭 측정" },
+  "web": { "glass_override": "웹에서는 유리 탱크를 반투명(opacity .42) 재질로 바꾸고, 안쪽 물·기포는 코드로 그림" }
+}

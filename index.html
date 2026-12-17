@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PEAKBAR H2O — FILL IT. ENJOY IT.</title>
+<meta name="description" content="세계 최초 휴대용 워터 시샤 베이프, 픽바 H2O. 고르고, 채우고, 끼우고, 즐기는 네 단계를 3D로 바로 보여드려요.">
+<meta name="theme-color" content="#5fb4ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232a86ff%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2712%27 text-anchor=%27middle%27 fill=%27white%27%3EH2O%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* ───────── design tokens ─────────
+   PEAKBAR: sky & water (detail page), lime / cream bodies, orange H2O, purple file-folder + clips + lime stars (official store)
+   + 에디니 결: one typeface (Inter) with hierarchy by weight & size, glass panels, 28px radius, eyebrow labels, grain */
+:root{
+  --font:"Inter","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --ink:#0c1016; --ink-2:#3d4654; --ink-3:#7a8494; --line:rgba(12,16,22,.1);
+  --paper:#f4f7fa; --white:#fff;
+  --sky-0:#2a86ff; --sky-1:#5fb4ff; --sky-2:#a9dbff; --sky-3:#e4f3ff;
+  --lime:#c6ec5f; --lime-ink:#5b7d00; --cream:#ece6d8; --cream-ink:#7a6a45;
+  --orange:#ff8a1c; --purple:#7b3cff; --purple-2:#9a6bff; --max:#ff3b30;
+  --glass:rgba(255,255,255,.52); --glass-line:rgba(255,255,255,.85);
+  --r:28px; --r-s:18px; --pill:999px;
+  --shadow:0 30px 80px -30px rgba(18,52,110,.35);
+  --t-display:clamp(64px,10.6vw,190px);
+  --t-h2:clamp(38px,5.4vw,80px);
+  --t-h3:clamp(24px,2.4vw,34px);
+  --t-lead:clamp(17px,1.35vw,20px);
+  --t-body:15px; --t-cap:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:var(--t-body);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-feature-settings:"cv11","ss01"}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:var(--t-cap);font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor;opacity:.6}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-2%,-4%)}100%{transform:translate(0,0)}}
+
+/* ───────── nav ───────── */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;gap:22px;padding:16px clamp(16px,3vw,40px);transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:rgba(244,247,250,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav .logo{height:20px;width:auto}
+.nav .links{display:flex;gap:4px;margin-left:12px}
+.nav .links a{font-size:13px;font-weight:500;padding:8px 12px;border-radius:var(--pill);color:var(--ink-2);transition:background .2s,color .2s}
+.nav .links a:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.badge19{width:30px;height:30px;border-radius:50%;border:2px solid var(--max);color:var(--max);font-size:11px;font-weight:800;display:grid;place-items:center;background:#fff}
+.seg{display:flex;padding:4px;border-radius:var(--pill);background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg button{font-size:12px;font-weight:600;padding:7px 13px;border-radius:var(--pill);display:flex;align-items:center;gap:7px;color:var(--ink-2);transition:background .3s,color .3s;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button i{width:10px;height:10px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.seg .ice i{background:var(--lime)} .seg .clear i{background:var(--cream)}
+.seg small{font-weight:500;opacity:.6;font-size:11px}
+
+/* ───────── hero ───────── */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--ink);
+  background:linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 26%,var(--sky-2) 56%,var(--sky-3) 80%,var(--paper) 100%)}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(6px);animation:drift 38s linear infinite}
+@keyframes drift{from{transform:translateX(-12vw)}to{transform:translateX(12vw)}}
+.sun{position:absolute;right:-8vw;top:-14vw;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,rgba(255,255,255,0));mix-blend-mode:screen}
+.ripple{position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-radial-gradient(ellipse 60% 18% at 60% 110%,rgba(255,255,255,0) 0 14px,rgba(255,255,255,.22) 15px 16px,rgba(255,255,255,0) 17px 30px);opacity:.55;animation:ripple 7s ease-in-out infinite alternate}
+@keyframes ripple{to{background-position:0 18px;opacity:.35}}
+/* giant tagline that fills with water during STEP 02 */
+.tagline{position:absolute;left:30vw;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none;user-select:none;font-weight:900;font-size:var(--t-display);line-height:.84;letter-spacing:-.055em;white-space:nowrap}
+.tagline span{display:block}
+.tagline .ghost{color:rgba(255,255,255,.26);-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.tagline .fill{position:absolute;inset:0;color:transparent;background:linear-gradient(180deg,#e8f7ff 0%,#8fd3ff 30%,#3aa0ff 100%);-webkit-background-clip:text;background-clip:text;clip-path:inset(calc(100% - var(--fill,0%)) 0 0 0);transition:clip-path .12s linear;opacity:.9}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+/* step panel */
+.steppanel{position:absolute;left:clamp(16px,3.4vw,56px);top:50%;transform:translateY(-46%);width:min(420px,38vw);z-index:5;padding:30px 30px 26px;border-radius:var(--r);background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow)}
+.steppanel .eyebrow{color:var(--sky-0)}
+.steppanel .auto{position:absolute;right:22px;top:26px;font-size:11px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.steppanel .auto i{width:7px;height:7px;border-radius:50%;background:#20d36b;box-shadow:0 0 0 4px rgba(32,211,107,.18);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(32,211,107,0)}}
+.stepno{font-size:clamp(72px,8vw,124px);font-weight:900;letter-spacing:-.07em;line-height:.9;margin:18px 0 4px;display:flex;align-items:flex-end;gap:14px}
+.stepno small{font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink-3);padding-bottom:16px}
+.steptitle{font-size:clamp(34px,3.3vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1.08}
+.stepdesc{margin-top:12px;font-size:var(--t-lead);font-weight:500;color:var(--ink-2);line-height:1.55;min-height:3.1em;word-break:keep-all}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;min-height:34px}
+.chip{font-size:12px;font-weight:600;padding:8px 13px;border-radius:var(--pill);background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px;transition:all .35s}
+.chip.hot{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px)}
+.chip b{font-weight:800}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.swap{animation:swapin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes swapin{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* progress rail */
+.rail{position:absolute;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(720px,calc(100% - 32px));padding:8px;border-radius:var(--r-s);background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.rail button{position:relative;text-align:left;padding:10px 12px 12px;border-radius:12px;overflow:hidden;transition:background .3s}
+.rail button.on{background:#fff}
+.rail .n{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+.rail .t{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em}
+.rail .bar{position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:3px;background:rgba(12,16,22,.08);overflow:hidden}
+.rail .bar i{display:block;height:100%;width:0;background:var(--sky-0);border-radius:3px}
+.rail button.done .bar i{width:100%;background:rgba(12,16,22,.25)}
+/* 3D anchored labels */
+.tag3d{position:absolute;left:0;top:0;z-index:4;pointer-events:none;font-size:12px;font-weight:700;letter-spacing:.02em;padding:7px 11px;border-radius:var(--pill);background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);white-space:nowrap;opacity:0;transition:opacity .35s;will-change:transform}
+.tag3d.show{opacity:1}
+.tag3d.max{background:var(--max);color:#fff}
+.tag3d.max::after{content:"";position:absolute;right:100%;top:50%;width:46px;height:2px;background:var(--max);margin-right:-1px}
+.tag3d.click{background:var(--ink);color:#fff;font-size:13px}
+.tag3d.gauge{padding:10px;border-radius:16px;display:flex;gap:10px;align-items:stretch}
+.gauge .tube{width:14px;height:120px;border-radius:8px;background:rgba(12,16,22,.08);position:relative;overflow:hidden}
+.gauge .tube i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#bfe6ff,#3aa0ff)}
+.gauge .tube::after{content:"";position:absolute;left:-2px;right:-2px;top:34%;height:2px;background:var(--max)}
+.gauge .txt{display:flex;flex-direction:column;justify-content:space-between;font-size:11px}
+.gauge .txt b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.loader{position:absolute;right:clamp(16px,4vw,60px);bottom:110px;z-index:6;font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:10px;transition:opacity .5s}
+.loader i{width:120px;height:3px;border-radius:3px;background:rgba(12,16,22,.1);overflow:hidden;display:block}
+.loader i b{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.heroinfo{position:absolute;right:clamp(16px,3.4vw,56px);top:96px;z-index:5;text-align:right;max-width:260px}
+.heroinfo .name{font-size:13px;font-weight:800;letter-spacing:.06em}
+.heroinfo p{font-size:13px;font-weight:500;color:var(--ink-2);margin-top:4px;word-break:keep-all}
+.heroinfo .ver{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:var(--pill);background:rgba(255,255,255,.7)}
+
+/* ───────── sections ───────── */
+section.block{position:relative;padding:clamp(90px,12vw,160px) clamp(16px,4vw,64px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px 60px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.head h2{font-size:var(--t-h2);font-weight:800;letter-spacing:-.05em;line-height:1.02;margin-top:18px;word-break:keep-all}
+.head p{font-size:var(--t-lead);font-weight:500;color:var(--ink-2);word-break:keep-all}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* line-up: purple file folder (official store motif) */
+.folder{position:relative;border-radius:34px;background:linear-gradient(160deg,var(--purple-2),var(--purple) 55%,#5b22e0);padding:clamp(28px,4vw,56px);box-shadow:0 40px 90px -40px rgba(91,34,224,.6)}
+.folder::before{content:"";position:absolute;left:44px;top:-22px;width:220px;height:46px;border-radius:18px 18px 0 0;background:var(--purple-2)}
+.folder .tablabel{position:absolute;left:66px;top:-12px;font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,32px)}
+.pcard{position:relative;background:#fff;border-radius:var(--r);padding:28px;display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:center;transform:rotate(var(--tilt,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 24px 50px -30px rgba(0,0,0,.5)}
+.pcard:hover{transform:rotate(0) translateY(-6px)}
+.pcard .shot{position:relative;aspect-ratio:3/4;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.pcard.ice .shot{background:radial-gradient(120% 90% at 50% 20%,#f4ffd6,#dff3a4 60%,#c9e87a)}
+.pcard.clear .shot{background:radial-gradient(120% 90% at 50% 20%,#fffdf6,#f1ebdc 60%,#e2d8c0)}
+.pcard .shot img{width:78%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover .shot img{transform:translateY(-6px) rotate(-3deg)}
+.pcard .kind{font-size:12px;font-weight:700;letter-spacing:.14em}
+.pcard.ice .kind{color:var(--lime-ink)} .pcard.clear .kind{color:var(--cream-ink)}
+.pcard h3{font-size:var(--t-h3);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:8px 0 10px;word-break:keep-all}
+.pcard p{color:var(--ink-2);word-break:keep-all}
+.pcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.pcard .tags span{font-size:11px;font-weight:700;padding:5px 10px;border-radius:var(--pill);background:var(--paper)}
+.pcard .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.pcard .price{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.pcard .price small{font-size:12px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:11px 16px;border-radius:var(--pill);background:var(--ink);color:#fff;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.clip{position:absolute;top:-26px;right:34px;width:54px;height:70px;z-index:2;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.star{position:absolute;width:44px;height:44px;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.singles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(18px,2.4vw,32px)}
+.single{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-s);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff}
+.single img{width:44px;height:64px;object-fit:contain}
+.single b{display:block;font-size:13px;font-weight:700}
+.single span{font-size:12px;opacity:.8}
+.single em{margin-left:auto;font-style:normal;font-weight:800;font-size:15px}
+.kitline{margin-top:18px;font-size:13px;color:rgba(255,255,255,.85);display:flex;flex-wrap:wrap;gap:6px 18px}
+.kitline b{font-weight:700;color:#fff}
+
+/* why */
+.why{background:#fff}
+.whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wcard{position:relative;border-radius:var(--r);padding:28px;background:var(--paper);min-height:300px;display:flex;flex-direction:column;overflow:hidden}
+.wcard .n{font-size:13px;font-weight:700;color:var(--ink-3)}
+.wcard h3{font-size:var(--t-h3);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:auto;word-break:keep-all}
+.wcard p{margin-top:10px;color:var(--ink-2);word-break:keep-all}
+.wcard .ill{position:absolute;right:20px;top:20px;width:120px;height:120px}
+.mix{margin-top:16px;border-radius:var(--r);padding:clamp(28px,4vw,48px);background:linear-gradient(120deg,#eef7ff,#f6f2ff);display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.mix h3{font-size:clamp(28px,3.2vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.1;word-break:keep-all}
+.mix p{margin-top:12px;color:var(--ink-2);font-size:var(--t-lead);font-weight:500;word-break:keep-all}
+.glasses{display:flex;align-items:flex-end;justify-content:center;gap:18px}
+.glass{width:110px;text-align:center}
+.glass .cup{position:relative;height:150px;border-radius:10px 10px 22px 22px;border:2px solid rgba(12,16,22,.18);background:rgba(255,255,255,.6);overflow:hidden}
+.glass .cup i{position:absolute;left:0;right:0;bottom:0;height:var(--h,50%);animation:slosh 3.2s ease-in-out infinite}
+.glass.water .cup i{background:linear-gradient(#d8f0ff,#8fd0ff)}
+.glass.liquid .cup i{background:linear-gradient(#fff6c2,#f2d65a)}
+.glass.drink .cup i{background:linear-gradient(#c98b55,#7a4a26)}
+@keyframes slosh{50%{transform:translateY(4px) skewY(-3deg)}}
+.glass b{display:block;font-size:20px;font-weight:800;margin-top:10px;letter-spacing:-.03em}
+.glass span{font-size:12px;font-weight:600;color:var(--ink-3)}
+.plus{font-size:28px;font-weight:300;color:var(--ink-3);padding-bottom:62px}
+.or{font-size:12px;font-weight:700;color:var(--ink-3);padding-bottom:70px;letter-spacing:.1em}
+
+/* spec (dark, LED) */
+.spec{background:#07090d;color:#fff;overflow:hidden}
+.spec .head p{color:rgba(255,255,255,.65)}
+.spec .eyebrow{color:#7cc8ff}
+.specgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
+.bignums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bn{border-radius:var(--r);padding:26px;background:linear-gradient(160deg,#12161e,#0b0e13);border:1px solid rgba(255,255,255,.08);min-height:190px;display:flex;flex-direction:column}
+.bn .v{font-size:clamp(46px,5.2vw,78px);font-weight:900;letter-spacing:-.06em;line-height:.95;margin-top:auto}
+.bn .v small{font-size:.32em;font-weight:700;letter-spacing:-.01em;margin-left:6px;color:rgba(255,255,255,.6)}
+.bn .k{font-size:12px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.08em}
+.bn p{font-size:14px;color:rgba(255,255,255,.7);margin-top:6px;word-break:keep-all}
+.display{border-radius:var(--r);padding:clamp(24px,3vw,40px);background:radial-gradient(120% 80% at 70% 10%,#14294d,#0a0f18 60%);border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.ledwrap{width:150px;padding:14px;border-radius:80px;background:linear-gradient(160deg,#e9e3cf,#cdc4a8);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),inset 0 2px 2px rgba(255,255,255,.7)}
+#ledcv{width:122px;height:400px;display:block;border-radius:61px}
+.dlist{display:flex;flex-direction:column;gap:22px}
+.dlist div{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start}
+.dlist .ic{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:12px;font-weight:800}
+.dlist b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.dlist span{font-size:14px;color:rgba(255,255,255,.65);word-break:keep-all}
+.display h3{font-size:var(--t-h3);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-bottom:22px;word-break:keep-all}
+
+/* care */
+.care{background:var(--paper)}
+.caregrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.cstep{border-radius:var(--r);background:#fff;padding:26px;position:relative;overflow:hidden}
+.cstep .n{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.1em}
+.cstep h3{font-size:22px;font-weight:800;letter-spacing:-.035em;margin-top:6px;word-break:keep-all}
+.cstep p{color:var(--ink-2);margin-top:6px;word-break:keep-all}
+.cstep .vis{height:150px;margin:-6px -6px 16px;border-radius:20px;background:linear-gradient(180deg,#eef6ff,#fff);display:grid;place-items:center}
+.safe{margin-top:16px;display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+.safe .txt{border-radius:var(--r);background:var(--ink);color:#fff;padding:clamp(28px,3.4vw,44px);display:flex;flex-direction:column;justify-content:flex-end;min-height:340px}
+.safe .txt .eyebrow{color:var(--orange)}
+.safe .txt h3{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.12;margin-top:16px;word-break:keep-all}
+.safe .txt p{color:rgba(255,255,255,.7);margin-top:12px;word-break:keep-all}
+.board{position:relative;border-radius:var(--r);background:#e9e4d8;padding:24px;min-height:360px;overflow:hidden}
+.pol{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45);transform:rotate(var(--r0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pol:hover{transform:rotate(0) scale(1.04);z-index:3}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover}
+.pol span{position:absolute;left:12px;bottom:9px;font-size:11px;font-weight:600;color:var(--ink-2)}
+
+/* faq */
+.faq{background:#fff}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:grid;grid-template-columns:70px 1fr 30px;align-items:center;padding:26px 0;cursor:pointer;font-size:clamp(19px,1.8vw,24px);font-weight:700;letter-spacing:-.03em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .q{font-size:13px;font-weight:700;color:var(--purple)}
+.qa summary .pm{width:30px;height:30px;border-radius:50%;background:var(--paper);display:grid;place-items:center;transition:transform .3s}
+.qa details[open] .pm{transform:rotate(45deg);background:var(--purple);color:#fff}
+.qa .a{padding:0 30px 28px 70px;color:var(--ink-2);font-size:16px;word-break:keep-all}
+.qa .a b{color:var(--ink)}
+
+/* footer */
+footer{background:#0b0d11;color:rgba(255,255,255,.7);padding:56px clamp(16px,4vw,64px) 40px;font-size:13px}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:28px}
+footer .logo{height:22px;filter:invert(1)}
+footer .warn{display:flex;gap:14px;align-items:flex-start;margin-top:22px;max-width:760px;word-break:keep-all}
+footer .warn .badge19{flex:none;background:transparent}
+footer .meta{margin-top:20px;font-size:12px;color:rgba(255,255,255,.45)}
+footer a.btn{background:#fff;color:var(--ink)}
+
+/* ───────── responsive ───────── */
+@media (max-width:1080px){
+  .nav .links{display:none}
+  .steppanel{width:min(380px,44vw)}
+  .cards{grid-template-columns:1fr}
+  .whygrid{grid-template-columns:1fr 1fr}
+  .specgrid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav{gap:10px;padding:12px 14px}
+  .nav .logo{height:16px}
+  .seg button{padding:6px 10px;font-size:11px}
+  .seg small{display:none}
+  .badge19{display:none}
+  .heroinfo{display:none}
+  .tagline{left:0;top:30%;font-size:clamp(54px,17vw,120px)}
+  .steppanel{left:12px;right:12px;width:auto;top:auto;bottom:94px;transform:none;padding:18px 18px 16px;border-radius:22px}
+  .steppanel .auto{top:18px;right:16px}
+  .stepno{font-size:52px;margin:8px 0 0}
+  .stepno small{padding-bottom:6px}
+  .steptitle{font-size:26px}
+  .stepdesc{font-size:14px;margin-top:6px;min-height:0}
+  .chips{margin-top:10px;min-height:0}
+  .chip{font-size:11px;padding:6px 10px}
+  .rail{bottom:14px;gap:4px;padding:5px}
+  .rail button{padding:8px 8px 10px}
+  .rail .t{font-size:12px}
+  .rail .n{display:none}
+  .loader{bottom:auto;top:76px;right:14px}
+  .head{grid-template-columns:1fr}
+  .pcard{grid-template-columns:1fr;padding:20px}
+  .pcard .shot{aspect-ratio:4/3}
+  .pcard .shot img{width:auto;height:88%}
+  .singles{grid-template-columns:1fr}
+  .whygrid{grid-template-columns:1fr}
+  .wcard{min-height:230px}
+  .mix{grid-template-columns:1fr}
+  .glass{width:84px}.glass .cup{height:110px}
+  .bignums{grid-template-columns:1fr 1fr}
+  .bn{min-height:150px;padding:18px}
+  .display{grid-template-columns:1fr;justify-items:center}
+  .caregrid{grid-template-columns:1fr}
+  .safe{grid-template-columns:1fr}
+  .board{min-height:300px}
+  .pol{padding:6px 6px 24px}.pol span{font-size:9px;bottom:6px;left:8px}
+  .qa summary{grid-template-columns:44px 1fr 30px}
+  .qa .a{padding-left:44px;padding-right:0}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.grain,.cloud,.star,.ripple{animation:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" aria-label="PEAKBAR 홈"><img class="logo" src="img/logo.png" alt="PEAKBAR"></a>
+  <div class="links"><a href="#top">사용법</a><a href="#lineup">라인업</a><a href="#why">특징</a><a href="#spec">스펙</a><a href="#care">세척</a><a href="#faq">FAQ</a></div>
+  <div class="right">
+    <div class="seg" role="group" aria-label="제품 선택">
+      <button class="ice on" data-product="ice"><i></i>ICE</button>
+      <button class="clear" data-product="clear"><i></i>CLEAR</button>
+    </div>
+    <div class="seg" role="group" aria-label="3D 버전 선택">
+      <button class="on" data-ver="a">A <small>분리형</small></button>
+      <button data-ver="b">B <small>키트형</small></button>
+    </div>
+    <span class="badge19" title="19세 미만 이용 불가">19</span>
+  </div>
+</nav>
+
+<!-- HERO : auto-playing how-to -->
+<header class="hero" id="top">
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud" style="left:6%;top:12%;width:34vw;height:12vw"></div>
+    <div class="cloud" style="left:52%;top:6%;width:26vw;height:9vw;animation-duration:46s;animation-direction:reverse"></div>
+    <div class="cloud" style="left:70%;top:30%;width:30vw;height:10vw;animation-duration:52s;opacity:.7"></div>
+    <div class="ripple"></div>
+  </div>
+  <div class="tagline" aria-hidden="true">
+    <div class="ghost"><span>FILL IT.</span><span>ENJOY IT.</span></div>
+    <div class="fill" id="tagfill"><span>FILL IT.</span><span>ENJOY IT.</span></div>
+  </div>
+  <canvas id="stage" aria-label="픽바 H2O 사용법을 자동으로 보여주는 3D 장면"></canvas>
+
+  <div class="heroinfo">
+    <div class="name" id="heroName">PEAKBAR H2O ICE</div>
+    <p>세계 최초, 휴대용 워터 시샤 베이프. 원하는 용액으로 완성하는 나만의 베이핑.</p>
+    <span class="ver" id="heroVer">VER. A · 디바이스 + 워터탱크 분리형 3D</span>
+  </div>
+
+  <div class="steppanel" aria-live="polite">
+    <span class="eyebrow">How to use</span>
+    <span class="auto"><i></i>자동 재생 중</span>
+    <div class="stepno num"><span id="sNo">01</span><small>/ 04</small></div>
+    <div class="steptitle" id="sTitle">고르기</div>
+    <p class="stepdesc" id="sDesc">물과 전자담배용 용액을 1:1로 섞거나, 좋아하는 음료를 그대로 써도 돼요.</p>
+    <div class="chips" id="sChips"></div>
+  </div>
+
+  <div class="rail" id="rail">
+    <button data-step="0"><span class="n">01</span><span class="t">고르기</span><span class="bar"><i></i></span></button>
+    <button data-step="1"><span class="n">02</span><span class="t">채우기</span><span class="bar"><i></i></span></button>
+    <button data-step="2"><span class="n">03</span><span class="t">결합하기</span><span class="bar"><i></i></span></button>
+    <button data-step="3"><span class="n">04</span><span class="t">즐기기</span><span class="bar"><i></i></span></button>
+  </div>
+  <div class="loader" id="loader"><span>3D 제품 불러오는 중</span><i><b id="loadbar"></b></i></div>
+
+  <div class="tag3d max" id="tagMax">MAX 선까지만</div>
+  <div class="tag3d click" id="tagClick">딸깍!</div>
+  <div class="tag3d" id="tagTank">분리형 워터탱크</div>
+  <div class="tag3d gauge" id="tagGauge"><div class="tube"><i id="gaugeFill"></i></div><div class="txt"><span>채운 양</span><b class="num" id="gaugeVal">0ml</b><span style="color:var(--max);font-weight:700">MAX</span></div></div>
+</header>
+
+<!-- LINE-UP -->
+<section class="block" id="lineup">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Line-up</span><h2>취향 따라 고르는<br>두 가지 H2O</h2></div>
+      <p>본연의 맛을 느끼고 싶다면 클리어, 쿨링을 좋아한다면 아이스. 키트 하나에 디바이스와 워터탱크가 함께 들어 있어요.</p>
+    </div>
+    <div class="folder reveal">
+      <span class="tablabel">PEAKBAR H2O · KIT</span>
+      <svg class="star" style="left:-14px;bottom:60px" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 2l6.2 15.3L47 19l-12 10.6 3.6 16.2L25 37.4 11.4 45.8 15 29.6 3 19l15.8-1.7z" fill="#c6ec5f"/></svg>
+      <svg class="star" style="right:-10px;top:40%;width:30px;height:30px;animation-duration:9s" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 2l6.2 15.3L47 19l-12 10.6 3.6 16.2L25 37.4 11.4 45.8 15 29.6 3 19l15.8-1.7z" fill="#c6ec5f"/></svg>
+      <div class="cards">
+        <article class="pcard ice" style="--tilt:-1.2deg">
+          <svg class="clip" viewBox="0 0 54 70" aria-hidden="true"><path d="M14 64V14a13 13 0 0126 0v38a8 8 0 01-16 0V20" fill="none" stroke="#c9cdd6" stroke-width="5" stroke-linecap="round"/><path d="M14 64V14a13 13 0 0126 0v38a8 8 0 01-16 0V20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>
+          <div class="shot"><img src="img/ice_kit.webp" alt="PEAKBAR H2O ICE KIT, 라임 컬러 디바이스와 워터탱크" loading="lazy"></div>
+          <div>
+            <span class="kind">ICE · 쿨링</span>
+            <h3>쿨링을 좋아한다면,<br>PEAKBAR H2O ICE</h3>
+            <p>시원한 느낌을 좋아하는 분을 위한 라임 컬러 키트예요. 물이나 음료를 거친 향을 쿨링감과 함께 즐길 수 있어요.</p>
+            <div class="tags"><span>쿨링</span><span>라임 바디</span><span>약 40,000 퍼프</span><span>900mAh</span></div>
+            <div class="buy"><span class="price num">45,000<small>원</small></span><a class="btn" href="https://peakbar.co.kr/shop/item.php?it_id=1785227160" target="_blank" rel="noopener">공식몰에서 보기 ↗</a></div>
+          </div>
+        </article>
+        <article class="pcard clear" style="--tilt:1deg">
+          <svg class="clip" viewBox="0 0 54 70" aria-hidden="true"><path d="M14 64V14a13 13 0 0126 0v38a8 8 0 01-16 0V20" fill="none" stroke="#c9cdd6" stroke-width="5" stroke-linecap="round"/><path d="M14 64V14a13 13 0 0126 0v38a8 8 0 01-16 0V20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>
+          <div class="shot"><img src="img/clear_kit.webp" alt="PEAKBAR H2O CLEAR KIT, 크림 컬러 디바이스와 워터탱크" loading="lazy"></div>
+          <div>
+            <span class="kind">CLEAR · 본연의 맛</span>
+            <h3>본연의 맛 그대로,<br>PEAKBAR H2O CLEAR</h3>
+            <p>넣은 용액이나 음료의 맛을 있는 그대로 느끼고 싶은 분을 위한 크림 컬러 키트예요. 쿨링 없이 깔끔하게 즐길 수 있어요.</p>
+            <div class="tags"><span>본연의 맛</span><span>크림 바디</span><span>약 40,000 퍼프</span><span>900mAh</span></div>
+            <div class="buy"><span class="price num">45,000<small>원</small></span><a class="btn" href="https://peakbar.co.kr/shop/item.php?it_id=1785227212" target="_blank" rel="noopener">공식몰에서 보기 ↗</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="singles">
+        <div class="single"><img src="img/ice_device.webp" alt="" loading="lazy"><div><b>ICE 디바이스 단품</b><span>탱크는 그대로, 기기만 바꿀 때</span></div><em class="num">34,900원</em></div>
+        <div class="single"><img src="img/clear_device.webp" alt="" loading="lazy"><div><b>CLEAR 디바이스 단품</b><span>탱크는 그대로, 기기만 바꿀 때</span></div><em class="num">34,900원</em></div>
+        <div class="single"><img src="img/tank.webp" alt="" loading="lazy"><div><b>H2O 워터탱크</b><span>맛별로 하나씩 두고 쓰기 좋아요</span></div><em class="num">11,000원</em></div>
+      </div>
+      <div class="kitline"><span><b>KIT 구성</b> 디바이스(900mAh 내장) 1 · 워터탱크(20ml) 1</span><span><b>교체 시기</b> 디스플레이 액상 잔량이 0이 되면 새 디바이스로</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="block why" id="why">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Why H2O</span><h2>이전에 없던,<br>새로운 방식의 기기</h2></div>
+      <p>물담배의 원리를 손안으로 옮겼어요. 향이 물이나 음료를 한 번 거쳐서 올라오는 구조라, 넣는 것에 따라 매일 다른 경험이 돼요.</p>
+    </div>
+    <div class="whygrid">
+      <article class="wcard reveal">
+        <span class="n">01</span>
+        <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="14" width="52" height="92" rx="16" fill="#dff1ff" stroke="#2a86ff" stroke-width="2"/><rect x="36" y="64" width="48" height="40" rx="14" fill="#8fd0ff"/><g fill="#fff" stroke="#2a86ff" stroke-width="1.5"><circle cx="52" cy="92" r="5"/><circle cx="66" cy="80" r="4"/><circle cx="58" cy="70" r="3"/><circle cx="70" cy="56" r="3"/><circle cx="60" cy="42" r="2.5"/></g></svg>
+        <h3>필터링 구조</h3>
+        <p>열로 맛을 내는 대신, 물이나 음료를 필터 삼아 향을 전달해요.</p>
+      </article>
+      <article class="wcard reveal">
+        <span class="n">02</span>
+        <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path d="M44 104h32l-4-30H48z" fill="#ffd9b0" stroke="#ff8a1c" stroke-width="2"/><rect x="56" y="30" width="8" height="44" fill="#ff8a1c"/><path d="M40 30h40l-8-12H48z" fill="#ff8a1c"/><path d="M64 52c18 0 26 10 30 26" fill="none" stroke="#ff8a1c" stroke-width="3" stroke-linecap="round"/><circle cx="94" cy="82" r="4" fill="#ff8a1c"/></svg>
+        <h3>휴대용 시샤</h3>
+        <p>시샤를 손에 쥐는 크기로 옮겨서, 어디서든 간편하게 즐길 수 있게 했어요.</p>
+      </article>
+      <article class="wcard reveal">
+        <span class="n">03</span>
+        <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><rect x="58" y="20" width="40" height="84" rx="12" fill="#c6ec5f" stroke="#5b7d00" stroke-width="2"/><rect x="18" y="26" width="30" height="78" rx="10" fill="#fff" stroke="#3d4654" stroke-width="2" stroke-dasharray="5 4"/><path d="M50 64h6" stroke="#3d4654" stroke-width="2"/><path d="M40 52l8 12-8 12" fill="none" stroke="#7b3cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>분리형 워터탱크</h3>
+        <p>탱크만 쏙 빼서 채우고, 헹구고, 맛별로 바꿔 끼울 수 있어요.</p>
+      </article>
+    </div>
+    <div class="mix reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--purple)">Mix your way</span>
+        <h3 style="margin-top:14px">취향은 자유롭게,<br>비율은 간단하게</h3>
+        <p>권장 비율은 물 50% + 용액 50%. 픽바는 물담배의 원리를 쓰는 제품이라 워터탱크에 음료를 넣어도 돼요. 원하는 맛은 매일 달라질 수 있으니까요.</p>
+      </div>
+      <div class="glasses">
+        <div class="glass water"><div class="cup"><i style="--h:52%"></i></div><b>50%</b><span>WATER</span></div>
+        <span class="plus">+</span>
+        <div class="glass liquid"><div class="cup"><i style="--h:52%;animation-delay:-1s"></i></div><b>50%</b><span>LIQUID</span></div>
+        <span class="or">OR</span>
+        <div class="glass drink"><div class="cup"><i style="--h:60%;animation-delay:-2s"></i></div><b>음료</b><span>DRINK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEC -->
+<section class="block spec" id="spec">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Specification</span><h2>손안에 쏙,<br>쓰임은 넉넉하게</h2></div>
+      <p>오래 쓰는 배터리와 넉넉한 흡입 횟수, 그리고 지금 상태를 바로 보여주는 스마트 디스플레이까지 담았어요.</p>
+    </div>
+    <div class="specgrid">
+      <div class="bignums">
+        <div class="bn reveal"><span class="k">PUFFS</span><div class="v num">40K<small>약</small></div><p>약 40,000회 넉넉한 흡입</p></div>
+        <div class="bn reveal"><span class="k">BATTERY</span><div class="v num">900<small>mAh</small></div><p>오래도록 안정적인 배터리</p></div>
+        <div class="bn reveal"><span class="k">WATER TANK</span><div class="v num">20<small>ml</small></div><p>MAX 선까지 채워서 사용</p></div>
+        <div class="bn reveal"><span class="k">CHARGING</span><div class="v">C<small>TYPE</small></div><p>어디서나 간편한 C타입 충전</p></div>
+      </div>
+      <div class="display reveal">
+        <div class="ledwrap"><canvas id="ledcv" width="244" height="800" aria-label="픽바 H2O 디스플레이 예시"></canvas></div>
+        <div>
+          <h3>스마트 디스플레이로<br>더 간편하게</h3>
+          <div class="dlist">
+            <div><span class="ic num">02</span><p><b>베이핑 타임</b><span>흡입 시간이 표시돼서 내 베이핑 습관을 확인할 수 있어요.</span></p></div>
+            <div><span class="ic">💧</span><p><b>액상 잔량</b><span>남은 액상을 보여줘요. 0이 되면 새 디바이스로 바꿀 때예요.</span></p></div>
+            <div><span class="ic">⚡</span><p><b>배터리 잔량</b><span>배터리 잔량을 보고 충전할 때를 알 수 있어요.</span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARE -->
+<section class="block care" id="care">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow" style="color:var(--orange)">Easy clean</span><h2>간단하게 헹구고,<br>매일 새로운 맛</h2></div>
+      <p>워터탱크는 따로 분리되니까 세척도 어렵지 않아요. 맛을 바꾸고 싶을 때 세 단계면 충분해요.</p>
+    </div>
+    <div class="caregrid">
+      <div class="cstep reveal"><div class="vis"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-140 60 60)"><rect x="42" y="16" width="36" height="78" rx="10" fill="#fff" stroke="#3d4654" stroke-width="2"/><rect x="44" y="64" width="32" height="28" rx="8" fill="#c98b55"/></g><g fill="#c98b55"><circle cx="38" cy="96" r="4"/><circle cx="30" cy="106" r="3"/><circle cx="44" cy="110" r="2.5"/></g></svg></div><span class="n">STEP 1</span><h3>남은 용액 비우기</h3><p>탱크를 분리해서 안에 남은 용액을 따라내요.</p></div>
+      <div class="cstep reveal"><div class="vis"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" values="-8 60 60;8 60 60;-8 60 60" dur="1.2s" repeatCount="indefinite"/><rect x="42" y="16" width="36" height="88" rx="10" fill="#fff" stroke="#3d4654" stroke-width="2"/><rect x="44" y="58" width="32" height="44" rx="8" fill="#bfe6ff"/></g><path d="M22 40c4-6 8-6 12 0M86 40c4-6 8-6 12 0" stroke="#2a86ff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><span class="n">STEP 2</span><h3>깨끗한 물 넣고 가볍게 흔들기</h3><p>세제는 쓰지 말고, 깨끗한 물로만 헹궈주세요.</p></div>
+      <div class="cstep reveal"><div class="vis"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(150 60 60)"><rect x="42" y="16" width="36" height="78" rx="10" fill="#fff" stroke="#3d4654" stroke-width="2"/></g><path d="M50 98c0 8 4 14 10 14s10-6 10-14c0-7-10-18-10-18s-10 11-10 18z" fill="#8fd0ff"/></svg></div><span class="n">STEP 3</span><h3>헹군 물 버리기</h3><p>물을 버리고 말리면 다음 맛을 담을 준비 끝이에요.</p></div>
+    </div>
+    <div class="safe">
+      <div class="txt reveal">
+        <span class="eyebrow">Leak-safe</span>
+        <h3>흡입구를 돌려 닫으면<br>안에서 흐르지 않아요</h3>
+        <p>흡입구를 닫아두면 내부 용액이 흐르지 않도록 막혀서, 가방이나 파우치에 넣고 다녀도 깔끔해요.</p>
+      </div>
+      <div class="board reveal" aria-label="픽바 H2O 사용 사진">
+        <svg class="star" style="right:8%;bottom:10%;width:36px;height:36px" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 2l6.2 15.3L47 19l-12 10.6 3.6 16.2L25 37.4 11.4 45.8 15 29.6 3 19l15.8-1.7z" fill="#c6ec5f"/></svg>
+        <figure class="pol" style="left:3%;top:12%;width:31%;--r0:-6deg"><img src="img/life_pouch.webp" alt="파우치에 넣은 픽바 H2O 두 대" loading="lazy"><span>파우치 속에서도 깔끔하게</span></figure>
+        <figure class="pol" style="left:35%;top:5%;width:31%;--r0:3deg"><img src="img/life_water.webp" alt="물 위에 놓인 픽바 H2O ICE" loading="lazy"><span>물 1 : 용액 1</span></figure>
+        <figure class="pol" style="right:3%;top:15%;width:31%;--r0:6deg"><img src="img/life_coffee.webp" alt="커피 음료와 함께 든 픽바 H2O" loading="lazy"><span>오늘은 커피로</span></figure>
+        <svg class="clip" style="left:44%;top:-8px;right:auto" viewBox="0 0 54 70" aria-hidden="true"><path d="M14 64V14a13 13 0 0126 0v38a8 8 0 01-16 0V20" fill="none" stroke="#9a6bff" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block faq" id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow" style="color:var(--purple)">FAQ</span><h2>자주 묻는 질문</h2></div>
+      <p>가장 많이 물어보시는 세 가지를 모았어요.</p>
+    </div>
+    <div class="qa reveal">
+      <details open><summary><span class="q">Q1</span>교체 주기는 어떻게 아나요?<span class="pm">+</span></summary><div class="a">디스플레이의 <b>액상 잔량이 0</b>으로 표시되면 새 디바이스로 교체해주세요. 워터탱크는 그대로 쓰면 돼요.</div></details>
+      <details><summary><span class="q">Q2</span>어떤 용액을 사용할 수 있나요?<span class="pm">+</span></summary><div class="a"><b>전자담배용 용액 1 : 물 1</b> 비율로 섞어서 워터탱크에 넣어주세요. 픽바는 물담배의 원리를 활용한 제품이라 워터탱크에 <b>음료</b>를 넣어 사용할 수도 있어요.</div></details>
+      <details><summary><span class="q">Q3</span>사용 방법은 어떻게 되나요?<span class="pm">+</span></summary><div class="a">① 용액과 물 1:1, 또는 음료 중 원하는 방식을 고르고 ② 용액이 <b>MAX 선을 넘지 않게</b> 넣은 다음 ③ 워터탱크와 디바이스를 결합해서 사용해주세요. 맨 위 3D에서 순서대로 볼 수 있어요.</div></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/logo.png" alt="PEAKBAR">
+      <div class="warn"><span class="badge19">19</span><p>이 정보내용은 청소년 유해매체물로서 정보통신망 이용촉진 및 정보보호 등에 관한 법률 및 청소년 보호법의 규정에 의하여 19세 미만의 청소년은 이용할 수 없습니다.</p></div>
+      <p class="meta">상호 주식회사 베이프렌즈 · 제품 사진과 정보 출처: 픽바 공식몰 · 3D 제품은 Matter Lab으로 공식 사진에서 만들었어요</p>
+    </div>
+    <div><a class="btn" href="https://peakbar.co.kr/" target="_blank" rel="noopener">픽바 공식몰 ↗</a></div>
+  </div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ───────── copy for the four steps ───────── */
+const STEPS = [
+  { title: '고르기', dur: 4.4,
+    desc: ['물과 전자담배용 용액을 1:1로 섞거나, 좋아하는 음료를 그대로 써도 돼요.', '오늘은 음료로! 물담배 원리라 워터탱크에 음료를 넣어도 돼요.'],
+    chips: m => [`<span class="chip ${m === 0 ? 'hot' : ''}"><span class="dot" style="background:#8fd0ff"></span>물 <b>50%</b> + 용액 <b>50%</b></span>`, `<span class="chip ${m === 1 ? 'hot' : ''}"><span class="dot" style="background:#a0662f"></span>좋아하는 <b>음료</b></span>`] },
+  { title: '채우기', dur: 4.6,
+    desc: ['워터탱크에 MAX 선을 넘지 않게만 채워주세요.'],
+    chips: () => ['<span class="chip hot"><span class="dot" style="background:#ff3b30"></span><b>MAX</b> 선까지만</span>', '<span class="chip">워터탱크 <b>20ml</b></span>'] },
+  { title: '결합하기', dur: 3.8,
+    desc: ['채운 탱크를 디바이스 옆면에 맞춰 딸깍 끼우면 준비 끝이에요.'],
+    chips: () => ['<span class="chip hot">분리형 워터탱크</span>', '<span class="chip">흡입구는 열어서 사용</span>'] },
+  { title: '즐기기', dur: 5.6,
+    desc: ['한 모금 들이마시면 물속에서 보글보글, 걸러진 향이 부드럽게 올라와요.'],
+    chips: () => ['<span class="chip hot">디스플레이로 <b>타임·잔량</b> 확인</span>', '<span class="chip">잔량 0이면 디바이스 교체</span>'] },
+];
+const T_STEP = []; { let a = 0; for (const s of STEPS) { T_STEP.push(a); a += s.dur; } }
+const LOOP = STEPS.reduce((a, s) => a + s.dur, 0);
+
+/* ───────── measured geometry (device units: device body height = 2) ─────────
+   device : 0.702 × 2 × 0.572 (logo face .352 H, display face .287 H — official 360° render)
+   tank   : Matter Lab GLB is normalised to height 2 → ×1.261 (1261px tank canvas / 1000px device)  */
+const TANK_S = 1.261;
+const TANK = { bodyX: -0.026, bodyW: 0.474, baseTop: -1.013, maxY: -0.644, tip: new THREE.Vector3(-0.36, 1.2, 0) };
+const DOCK = new THREE.Vector3(-0.351 - 0.237 + 0.031, 0.261, 0);   // tank origin when docked on the device's left face
+const KIT = { tankX: -0.274, devX: 0.316, devY: -0.261 };
+const PANEL = { z: -0.026, w: 0.47, y: 0.004, h: 1.6 };              // display pill on the +X face
+
+/* ───────── renderer / scene ───────── */
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.75;
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 5, 6); scene.add(key);
+scene.add(new THREE.HemisphereLight(0xdff1ff, 0xf4ead2, 0.6));
+
+const root = new THREE.Group(); scene.add(root);
+const verA = new THREE.Group(), verB = new THREE.Group(); root.add(verA, verB);
+
+/* soft contact shadow */
+function radialTex(stops, size = 256) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, size, size);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.3), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(20,50,100,.38)'], [.5, 'rgba(20,50,100,.12)'], [1, 'rgba(20,50,100,0)']]), transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.04; root.add(shadow);
+
+/* ───────── loading ───────── */
+const loader = new GLTFLoader();
+const files = { ice_device: 'models/ice_device.glb', clear_device: 'models/clear_device.glb', tank: 'models/tank.glb', ice_kit: 'models/ice_kit.glb', clear_kit: 'models/clear_kit.glb' };
+const cache = {}; const progress = {};
+function load(name) {
+  if (cache[name]) return cache[name];
+  cache[name] = new Promise((res, rej) => loader.load(files[name], g => res(g.scene), e => { progress[name] = e.total ? e.loaded / e.total : 0; updateLoader(); }, rej));
+  return cache[name];
+}
+function updateLoader() { const v = Object.values(progress); const p = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; document.getElementById('loadbar').style.width = (p * 100).toFixed(0) + '%'; }
+
+/* Matter Lab materials: keep the baked photo texture, tune for the web */
+function prepBody(obj) {
+  obj.traverse(o => { if (o.isMesh) { const m = o.material; m.envMapIntensity = .9; if (m.emissive) m.emissiveIntensity = .78; m.needsUpdate = true; } });
+  return obj;
+}
+function prepGlass(obj) {
+  obj.traverse(o => {
+    if (!o.isMesh) return;
+    const src = o.material;
+    o.material = new THREE.MeshPhysicalMaterial({ map: src.map, color: 0xffffff, roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .05,
+      transparent: true, opacity: .42, depthWrite: false, envMapIntensity: 1.4, side: THREE.FrontSide, emissive: 0xffffff, emissiveMap: src.map, emissiveIntensity: .32 });
+    o.renderOrder = 5;
+  });
+  return obj;
+}
+
+/* ───────── LED display (canvas texture, mirrors the real layout) ───────── */
+function makeLED(w = 244, h = 800) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  function seg(x, y, s, txt, col) { g.save(); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 14; g.font = `800 ${s}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, x, y); g.restore(); }
+  function draw(st) {
+    const { time = 0, liquid = 88, battery = 88, on = 1, gauge = 0 } = st; const cx = w / 2;
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#05070a'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, (w - 8) / 2); g.fill();
+    const gl = g.createLinearGradient(0, 0, w, 0); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(.35, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fill();
+    g.globalAlpha = .35 + .65 * on;
+    // logo
+    g.fillStyle = '#f3f3ee'; g.beginPath(); g.arc(cx, 112, 58, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#111'; g.beginPath(); g.ellipse(cx, 128, 17, 20, 0, 0, Math.PI * 2); g.fill(); g.fillRect(cx - 4, 84, 8, 40); g.fillRect(cx - 17, 82, 34, 7);
+    g.strokeStyle = '#111'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx + 4, 104); g.quadraticCurveTo(cx + 30, 96, cx + 30, 122); g.stroke();
+    seg(cx, 205, 30, '— H2O —', '#dfe5ee');
+    // gauge
+    const gy = 330, gr = 72; for (let i = 0; i < 24; i++) { const a = Math.PI * (.62 + i * .074); const lit = i / 23 <= gauge; g.strokeStyle = lit ? `hsl(${150 - i * 3},90%,${55 + i}%)` : 'rgba(255,255,255,.12)'; g.lineWidth = 9; g.beginPath(); g.arc(cx, gy, gr, a, a + .045); g.stroke(); }
+    seg(cx, gy - 6, 64, String(Math.floor(time)).padStart(2, '0'), '#ffffff'); seg(cx, gy + 42, 18, 'TIME', '#c9d3df');
+    seg(cx, 500, 84, String(liquid).padStart(2, '0'), '#ffffff');
+    g.strokeStyle = '#3b8bff'; g.lineWidth = 5; for (let q = 0; q < 3; q++) { g.beginPath(); g.arc(cx, 520 + q * 10, 62 - q * 2, .2 * Math.PI, .8 * Math.PI); g.stroke(); }
+    seg(cx, 590, 26, '💧', '#cfe6ff');
+    seg(cx, 670, 84, String(battery).padStart(2, '0'), '#ffffff');
+    for (let q = 0; q < 3; q++) { g.beginPath(); g.arc(cx, 690 + q * 10, 62 - q * 2, .2 * Math.PI, .8 * Math.PI); g.stroke(); }
+    seg(cx, 760, 24, '⚡', '#cfe6ff');
+    g.globalAlpha = 1; tex.needsUpdate = true;
+  }
+  draw({}); return { tex, draw, canvas: c };
+}
+const led = makeLED();
+function ledPlane() {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(PANEL.w, PANEL.h), new THREE.MeshBasicMaterial({ map: led.tex, transparent: true, toneMapped: false }));
+  m.rotation.y = Math.PI / 2; m.position.set(0.3535, PANEL.y, PANEL.z); return m;
+}
+
+/* ───────── VERSION A : device + separate tank ───────── */
+const A = { device: new THREE.Group(), tank: new THREE.Group(), tankModel: null, liquid: null, stream: null, ring: null, bubbles: null, led: ledPlane() };
+A.device.add(A.led); verA.add(A.device, A.tank);
+// liquid inside the tank (rendered before the transparent glass)
+const liquidMat = new THREE.MeshStandardMaterial({ color: 0x2f8fff, roughness: .25, transparent: true, opacity: .72, envMapIntensity: .35, emissive: 0x1a78e6, emissiveIntensity: .55 });
+A.liquid = new THREE.Mesh(new RoundedBoxGeometry(TANK.bodyW * .86, 1, TANK.bodyW * .86, 4, .11), liquidMat);
+A.liquid.renderOrder = 6; A.tank.add(A.liquid);
+A.surface = new THREE.Mesh(new THREE.PlaneGeometry(TANK.bodyW * .8, TANK.bodyW * .8), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(255,255,255,.95)'], [.7, 'rgba(220,240,255,.55)'], [1, 'rgba(255,255,255,0)']]), transparent: true, depthWrite: false, toneMapped: false }));
+A.surface.rotation.x = -Math.PI / 2; A.surface.renderOrder = 7; A.tank.add(A.surface);
+A.stream = new THREE.Mesh(new THREE.CylinderGeometry(.03, .022, 1, 16, 1, true), new THREE.MeshStandardMaterial({ color: 0x2f8fff, transparent: true, opacity: .75, roughness: .2, envMapIntensity: .4, emissive: 0x1a78e6, emissiveIntensity: .55 }));
+A.stream.renderOrder = 6; A.tank.add(A.stream);
+{ // MAX ring: rounded square outline around the tank body
+  const s = TANK.bodyW / 2 + .012, r = .14, sh = new THREE.Shape();
+  sh.moveTo(-s + r, -s); sh.lineTo(s - r, -s); sh.quadraticCurveTo(s, -s, s, -s + r); sh.lineTo(s, s - r); sh.quadraticCurveTo(s, s, s - r, s); sh.lineTo(-s + r, s); sh.quadraticCurveTo(-s, s, -s, s - r); sh.lineTo(-s, -s + r); sh.quadraticCurveTo(-s, -s, -s + r, -s);
+  const pts = sh.getPoints(16).map(p => new THREE.Vector3(p.x, 0, p.y));
+  A.ring = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 80, .009, 6, true), new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0, toneMapped: false }));
+  A.ring.position.set(TANK.bodyX, TANK.maxY, 0); A.ring.renderOrder = 6; A.tank.add(A.ring);
+}
+/* bubbles + vapour */
+const bubbleTex = radialTex([[0, 'rgba(255,255,255,0)'], [.55, 'rgba(215,240,255,.3)'], [.78, 'rgba(40,140,240,.9)'], [.88, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)']], 128);
+const puffTex = radialTex([[0, 'rgba(255,255,255,.9)'], [.45, 'rgba(255,255,255,.45)'], [1, 'rgba(255,255,255,0)']], 128);
+function makeBubbles(n, depthTest = true) {
+  const geo = new THREE.BufferGeometry(); const pos = new Float32Array(n * 3), seed = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) { seed[i * 4] = Math.random(); seed[i * 4 + 1] = Math.random(); seed[i * 4 + 2] = Math.random(); seed[i * 4 + 3] = .4 + Math.random() * .9; }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ map: bubbleTex, size: .05, transparent: true, depthWrite: false, depthTest, opacity: 0, sizeAttenuation: true });
+  const p = new THREE.Points(geo, mat); p.userData.seed = seed; p.renderOrder = 8; p.frustumCulled = false; return p;
+}
+function makePuffs(n) {
+  const arr = []; const g = new THREE.Group();
+  for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 })); s.userData.o = i / n; g.add(s); arr.push(s); }
+  g.renderOrder = 7; return g;
+}
+A.bubbles = makeBubbles(90); A.tank.add(A.bubbles);
+A.puffs = makePuffs(14); A.tank.add(A.puffs);
+
+/* ───────── VERSION B : one-piece kit ───────── */
+const B = { kit: new THREE.Group(), led: ledPlane(), bubbles: makeBubbles(70, false), puffs: makePuffs(14) };
+B.led.position.x = 0.351 + KIT.devX + .0025; B.led.position.y = PANEL.y + KIT.devY;
+B.kit.add(B.led, B.bubbles, B.puffs); verB.add(B.kit);
+
+/* ───────── state / product swap ───────── */
+const state = { product: 'ice', ver: 'a', t0: performance.now() / 1000, paused: false, manualT: null, mode: 0, ready: false };
+const tagfill = document.getElementById('tagfill');
+let cur = { device: null, kit: null };
+async function setProduct(p) {
+  state.product = p;
+  document.querySelectorAll('[data-product]').forEach(b => b.classList.toggle('on', b.dataset.product === p));
+  document.getElementById('heroName').textContent = 'PEAKBAR H2O ' + p.toUpperCase();
+  if (state.ver === 'a') {
+    const [dev, tank] = await Promise.all([load(p + '_device'), load('tank')]);
+    if (!A.tankModel) { A.tankModel = prepGlass(tank.clone(true)); A.tankModel.scale.setScalar(TANK_S); A.tank.add(A.tankModel); }
+    if (cur.device) A.device.remove(cur.device);
+    cur.device = prepBody(dev.clone(true)); A.device.add(cur.device);
+  } else {
+    const kit = await load(p + '_kit');
+    if (cur.kit) B.kit.remove(cur.kit);
+    cur.kit = prepBody(kit.clone(true)); cur.kit.scale.setScalar(TANK_S); B.kit.add(cur.kit);
+  }
+  liquidColor();
+  if (!state.ready) { state.ready = true; document.getElementById('loader').style.opacity = 0; }
+}
+async function setVer(v) {
+  state.ver = v;
+  document.querySelectorAll('[data-ver]').forEach(b => b.classList.toggle('on', b.dataset.ver === v));
+  document.getElementById('heroVer').textContent = v === 'a' ? 'VER. A · 디바이스 + 워터탱크 분리형 3D' : 'VER. B · 키트 한 덩어리 3D + 2D 안내';
+  verA.visible = v === 'a'; verB.visible = v === 'b';
+  await setProduct(state.product);
+}
+document.querySelectorAll('[data-product]').forEach(b => b.onclick = () => setProduct(b.dataset.product));
+document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => setVer(b.dataset.ver));
+function liquidColor() { // mode 0 = water + liquid (pale), mode 1 = drink (coffee)
+  const drink = state.mode === 1;
+  liquidMat.color.set(drink ? 0x8a4f22 : 0x2f8fff); liquidMat.emissive.set(drink ? 0x4a2006 : 0x1a78e6); liquidMat.opacity = drink ? .82 : .72;
+  A.stream.material.color.copy(liquidMat.color); A.stream.material.emissive.copy(liquidMat.emissive);
+}
+
+/* ───────── step UI ───────── */
+const sNo = document.getElementById('sNo'), sTitle = document.getElementById('sTitle'), sDesc = document.getElementById('sDesc'), sChips = document.getElementById('sChips');
+const railBtns = [...document.querySelectorAll('#rail button')];
+let lastStep = -1, lastMode = -1;
+function showStep(i) {
+  const s = STEPS[i];
+  sNo.textContent = String(i + 1).padStart(2, '0'); sTitle.textContent = s.title;
+  sDesc.textContent = s.desc[Math.min(state.mode, s.desc.length - 1)];
+  sChips.innerHTML = s.chips(state.mode).join('');
+  for (const el of [sNo, sTitle, sDesc, sChips]) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+}
+railBtns.forEach(b => b.onclick = () => { const i = +b.dataset.step; state.t0 = performance.now() / 1000 - T_STEP[i] - .01 - state.mode * LOOP; });
+
+/* ───────── helpers ───────── */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function pose(obj, p) { obj.position.set(p[0], p[1], p[2]); obj.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); obj.scale.setScalar(p[6] || 1); }
+function mixPose(a, b, t) { return a.map((v, i) => lerp(v ?? (i === 6 ? 1 : 0), b[i] ?? (i === 6 ? 1 : 0), t)); }
+const tags = { max: document.getElementById('tagMax'), click: document.getElementById('tagClick'), tank: document.getElementById('tagTank'), gauge: document.getElementById('tagGauge') };
+const gaugeFill = document.getElementById('gaugeFill'), gaugeVal = document.getElementById('gaugeVal');
+const v3 = new THREE.Vector3();
+function place(el, obj, local, show, dx = 0, dy = 0) {
+  if (!show) { el.classList.remove('show'); return; }
+  v3.copy(local); obj.localToWorld(v3); v3.project(camera);
+  const r = canvas.getBoundingClientRect();
+  const x = clamp((v3.x * .5 + .5) * r.width + dx, 10, r.width - el.offsetWidth - 10), y = clamp((-v3.y * .5 + .5) * r.height + dy, 70, r.height - 60);
+  el.style.transform = `translate(${x}px, ${y}px)`; el.classList.add('show');
+}
+
+/* layout: product sits right of the step panel on wide screens, above the card on phones */
+let stage = { x: 0, y: 0, z: 0, s: 1 };
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const phone = w < 760, tablet = w < 1080;
+  camera.fov = phone ? 34 : 26; camera.position.set(0, .25, phone ? 9.2 : 9); camera.lookAt(0, phone ? -.25 : .05, 0); camera.updateProjectionMatrix();
+  stage = phone ? { x: 0, y: .74, s: .64 } : tablet ? { x: .72, y: -.06, s: .8 } : { x: 1.0, y: -.1, s: .86 };
+}
+addEventListener('resize', resize); resize();
+/* pointer parallax */
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; });
+
+/* ───────── the timeline ───────── */
+function frame(now) {
+  const T = state.manualT ?? (now / 1000 - state.t0);
+  const loopN = Math.floor(T / LOOP), t = T - loopN * LOOP;
+  const mode = ((loopN % 2) + 2) % 2;
+  if (mode !== state.mode) { state.mode = mode; liquidColor(); lastStep = -1; }
+  let step = 0; for (let i = 0; i < STEPS.length; i++) if (t >= T_STEP[i]) step = i;
+  const u = (t - T_STEP[step]) / STEPS[step].dur;              // 0..1 inside the step
+  if (step !== lastStep) { showStep(step); lastStep = step; }
+  railBtns.forEach((b, i) => { b.classList.toggle('on', i === step); b.classList.toggle('done', i < step); b.querySelector('i').style.width = i === step ? (u * 100).toFixed(1) + '%' : ''; });
+
+  mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
+  root.position.set(stage.x, stage.y, 0); root.scale.setScalar(stage.s);
+  root.rotation.set(mouse.y * .12, mouse.x * .35, 0);
+  const bob = Math.sin(now / 900) * .035;
+
+  // fill level 0..1 over the loop (filled in step 2, stays through 3–4, drains at the start of step 1)
+  let fill = 0;
+  if (step === 0) fill = 1 - easeOut(seg(u, 0, .25)) ; if (step === 0 && T < LOOP) fill = 0;
+  if (step === 1) fill = ease(seg(u, .22, .82));
+  if (step >= 2) fill = 1;
+  tagfill.style.setProperty('--fill', (fill * 100).toFixed(1) + '%');
+  const ledState = { time: 0, liquid: 88, battery: 88, on: .6, gauge: 0 };
+
+  if (state.ver === 'a') {
+    /* poses: [x,y,z, rx,ry,rz, scale] */
+    const P = {
+      dev0: [.62, bob, 0, 0, -.62, 0], tank0: [-.78, .26 + bob * .6, .15, 0, .38, .05],
+      dev1: [.95, -.02, -.75, 0, -.85, 0], tank1: [-.18, .2, .55, 0, .12, 0, 1.06],
+      dev2: [.34, 0, 0, 0, -.42, 0],
+      dev3: [.34, bob * .5, 0, 0, -.42, 0],
+    };
+    let dv, tk;
+    if (step === 0) {
+      const k = ease(seg(u, 0, .35));
+      dv = mixPose([.34, 0, 0, 0, -.42, 0], P.dev0, T < LOOP ? 1 : k);
+      const tankFrom = [.34 + DOCK.x * Math.cos(-.42), DOCK.y, -DOCK.x * Math.sin(-.42), 0, -.42, 0];  // tank leaves the device
+      tk = mixPose(tankFrom, P.tank0, T < LOOP ? 1 : k);
+      dv[4] += Math.sin(now / 1600) * .12; tk[4] += Math.sin(now / 1400 + 1) * .1;
+    } else if (step === 1) {
+      const k = ease(seg(u, 0, .22));
+      dv = mixPose(P.dev0, P.dev1, k); tk = mixPose(P.tank0, P.tank1, k);
+    } else if (step === 2) {
+      const k = ease(seg(u, 0, .3)), k2 = back(seg(u, .28, .62));
+      dv = mixPose(P.dev1, P.dev2, k);
+      const near = [-.3, .26, .3, 0, -.42, 0];               // line up beside the device
+      const dockP = [DOCK.x * Math.cos(.42) + .34, DOCK.y, DOCK.x * Math.sin(.42), 0, -.42, 0];
+      tk = mixPose(mixPose(P.tank1, near, k), dockP, k2);
+    } else {
+      const k = ease(u);
+      dv = [.34, bob * .5, 0, 0, lerp(-.42, .28, k), 0];
+      const a = dv[4];
+      tk = [.34 + DOCK.x * Math.cos(a), DOCK.y + bob * .5, -DOCK.x * Math.sin(a), 0, a, 0];
+    }
+    pose(A.device, dv); pose(A.tank, tk);
+
+    // liquid
+    const h = Math.max(.002, (TANK.maxY - TANK.baseTop) * fill);
+    A.liquid.scale.y = h; A.liquid.position.set(TANK.bodyX, TANK.baseTop + h / 2, 0); A.liquid.visible = A.surface.visible = fill > .003;
+    A.surface.position.set(TANK.bodyX, TANK.baseTop + h + .002, 0); A.surface.material.opacity = .55 + .25 * Math.sin(now / 300);
+    // pouring stream during step 2
+    const pour = step === 1 ? seg(u, .16, .24) * (1 - seg(u, .8, .9)) : 0;
+    const top = 2.3, bottom = TANK.baseTop + h; A.stream.visible = pour > .01;
+    A.stream.scale.set(pour, top - bottom, pour); A.stream.position.set(TANK.bodyX + .02, (top + bottom) / 2, 0);
+    // MAX ring glow
+    A.ring.material.opacity = step === 1 ? .35 + .65 * Math.max(seg(u, .7, .82), .5 + .5 * Math.sin(now / 160)) * seg(u, .1, .2) : step === 2 ? .3 * (1 - u) : 0;
+    // bubbles: gentle during fill, strong while enjoying
+    const strength = step === 3 ? seg(u, .1, .25) * (1 - seg(u, .9, 1)) : step === 1 ? .35 * seg(u, .3, .8) : step === 2 ? .2 : 0;
+    updateBubbles(A.bubbles, now, strength, fill, { x: TANK.bodyX, w: TANK.bodyW * .78, y0: TANK.baseTop + .02, y1: TANK.baseTop + h, top: .5 });
+    updatePuffs(A.puffs, now, step === 3 ? seg(u, .25, .4) * (1 - seg(u, .88, 1)) : 0, TANK.tip);
+
+    place(tags.max, A.tank, v3.set(TANK.bodyX + TANK.bodyW / 2 + .03, TANK.maxY, 0).clone(), step === 1 && u > .12, 56, -14);
+    place(tags.click, A.device, new THREE.Vector3(-.36, .55, .3), step === 2 && u > .56 && u < .95, -30, -20);
+    place(tags.tank, A.tank, new THREE.Vector3(TANK.bodyX - .25, .2, 0), step === 0 && u > .3, -150, 0);
+    tags.gauge.classList.remove('show');
+    if (step === 3) { const k = seg(u, .25, .95); ledState.on = 1; ledState.time = k * 9; ledState.gauge = k; ledState.liquid = 88; }
+    if (step === 2 && u > .6) ledState.on = 1;
+  } else {
+    /* VERSION B — the kit turns to show each part, 2D guides carry the explanation */
+    const poses = [[.15, bob, 0, 0, .55, 0, 1], [.5, .12, .9, 0, .3, 0, 1.06], [.1, .02, .25, .04, -.85, 0, 1], [.1, bob * .5, 0, 0, -.35, 0, 1]];
+    const prev = poses[(step + 3) % 4];
+    const k = ease(seg(u, 0, .3));
+    const p = mixPose(step === 0 && T < LOOP ? poses[0] : prev, poses[step], k);
+    p[4] += Math.sin(now / 1700) * .06; pose(B.kit, p);
+    const hh = (TANK.maxY - TANK.baseTop) * fill;
+    updateBubbles(B.bubbles, now, step === 3 ? seg(u, .1, .25) * (1 - seg(u, .9, 1)) : 0, 1, { x: KIT.tankX, w: TANK.bodyW * .7, y0: TANK.baseTop + .02, y1: TANK.maxY, top: .9, z: .26 });
+    updatePuffs(B.puffs, now, step === 3 ? seg(u, .25, .4) * (1 - seg(u, .88, 1)) : 0, new THREE.Vector3(KIT.tankX - .33, 1.2, 0));
+    // gauge next to the tank: rises to MAX
+    place(tags.gauge, B.kit, new THREE.Vector3(KIT.tankX - TANK.bodyW / 2 - .08, TANK.maxY + .15, .3), step === 1 && u > .15, -110, -70);
+    gaugeFill.style.height = (fill * 66).toFixed(1) + '%'; gaugeVal.textContent = Math.round(fill * 20) + 'ml';
+    place(tags.max, B.kit, new THREE.Vector3(KIT.tankX + TANK.bodyW / 2, TANK.maxY, .3), step === 1 && u > .75, 50, -14);
+    place(tags.tank, B.kit, new THREE.Vector3(KIT.tankX, .1, .3), (step === 2 && u > .25) || (step === 0 && u > .3), -60, -20);
+    place(tags.click, B.kit, new THREE.Vector3(KIT.devX - .351, .4, .3), step === 2 && u > .55, 10, -50);
+    if (step === 3) { const kk = seg(u, .25, .95); ledState.on = 1; ledState.time = kk * 9; ledState.gauge = kk; }
+  }
+  led.draw(ledState);
+  renderer.render(scene, camera);
+  if (!state.paused) requestAnimationFrame(frame);
+}
+
+function updateBubbles(p, now, strength, fill, box) {
+  const pos = p.geometry.attributes.position.array, sd = p.userData.seed, n = sd.length / 4, tt = now / 1000;
+  p.material.opacity = Math.min(1, strength * 1.4); p.visible = strength > .01;
+  for (let i = 0; i < n; i++) {
+    const sp = sd[i * 4 + 3], ph = (tt * sp * (.35 + strength * .9) + sd[i * 4 + 2]) % 1;
+    const inWater = i < n * .65; const yTop = inWater ? box.y1 : box.y1 + (box.top || .6) * strength;
+    const y = lerp(box.y0, Math.max(box.y0 + .01, yTop), ph);
+    pos[i * 3] = box.x + (sd[i * 4] - .5) * box.w + Math.sin(tt * 3 + i) * .01;
+    pos[i * 3 + 1] = y; pos[i * 3 + 2] = (box.z || 0) + (sd[i * 4 + 1] - .5) * box.w * (box.z ? .2 : 1);
+  }
+  p.material.size = .035 + strength * .035;
+  p.geometry.attributes.position.needsUpdate = true;
+}
+function updatePuffs(g, now, strength, tip) {
+  const tt = now / 1000;
+  g.children.forEach((s, i) => {
+    const ph = (tt * .45 + s.userData.o) % 1;
+    s.position.set(tip.x - ph * .55 - Math.sin(ph * 6 + i) * .05, tip.y + ph * .9, tip.z + Math.cos(i * 2.3) * .08 * ph);
+    s.scale.setScalar(.12 + ph * .7);
+    s.material.opacity = strength * Math.sin(Math.PI * ph) * .55;
+  });
+  g.visible = strength > .01;
+}
+
+/* LED widget in the spec section (same drawing, 2D) */
+const ledcv = document.getElementById('ledcv').getContext('2d');
+const specLED = makeLED(244, 800);
+function specTick(now) { const s = (now / 1000) % 12; specLED.draw({ time: s < 9 ? s : 9, gauge: Math.min(1, s / 9), liquid: 88, battery: 88, on: 1 }); ledcv.clearRect(0, 0, 244, 800); ledcv.drawImage(specLED.canvas, 0, 0); requestAnimationFrame(specTick); }
+
+/* nav + reveal */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > innerHeight * .75), { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* test hooks: ?t=6.2 freezes the timeline at that second, ?v=b / ?p=clear pick version / product */
+const q = new URLSearchParams(location.search);
+if (q.has('t')) { state.manualT = +q.get('t'); }
+window.__peak = { state, setTime: t => { state.manualT = t; }, frame };
+await setVer(q.get('v') === 'b' ? 'b' : 'a');
+if (q.get('p') === 'clear') await setProduct('clear');
+requestAnimationFrame(frame); requestAnimationFrame(specTick);
+// warm the other product / version in the background
+setTimeout(() => { load(state.product === 'ice' ? 'clear_device' : 'ice_device'); load('ice_kit'); load('clear_kit'); }, 2500);
+</script>
+</body>
+</html>
