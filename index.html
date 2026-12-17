@@ -634,7 +634,13 @@ function prepGlass(obj) {
     const src = o.material;
     o.material = new THREE.MeshPhysicalMaterial({ map: src.map, color: 0xffffff, roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .05,
       transparent: true, opacity: 1, depthWrite: false, envMapIntensity: 1.4, side: THREE.FrontSide, emissive: 0xffffff, emissiveMap: src.map, emissiveIntensity: .32 });
-    o.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  { float lumG = dot(diffuseColor.rgb, vec3(.299, .587, .114)); diffuseColor.a = mix(1.0, .4, smoothstep(.05, .3, lumG)); }'); };
+    // glass is clear where the photo is light; the black base (GLB y < -0.80, measured on the tank photo) is drawn solid to the very bottom
+    o.material.onBeforeCompile = sh => {
+      sh.vertexShader = 'varying float vTankY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vTankY = position.y;');
+      sh.fragmentShader = 'varying float vTankY;\n' + sh.fragmentShader
+        .replace('#include <map_fragment>', '#include <map_fragment>\n  float baseK = 1.0 - smoothstep(-0.815, -0.795, vTankY);\n  { float lumG = dot(diffuseColor.rgb, vec3(.299, .587, .114)); diffuseColor.a = mix(mix(1.0, .4, smoothstep(.05, .3, lumG)), 1.0, baseK); diffuseColor.rgb = mix(diffuseColor.rgb, min(diffuseColor.rgb, vec3(.035)), baseK); }')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= 1.0 - .9 * baseK;');
+    };
     o.renderOrder = 5;
   });
   return obj;
@@ -992,7 +998,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 /* test hooks: ?t=6.2 freezes the timeline at that second, ?v=b / ?p=clear pick version / product */
 const q = new URLSearchParams(location.search);
 if (q.has('t')) { state.manualT = +q.get('t'); }
-window.__peak = { state, setTime: t => { state.manualT = t; }, frame, drinkObjs, camera, THREE };
+window.__peak = { state, setTime: t => { state.manualT = t; }, frame, drinkObjs, camera, THREE, A, B, root };
 await setVer(q.get('v') === 'b' ? 'b' : 'a');
 if (q.get('p') === 'clear') await setProduct('clear');
 loadDrinks();

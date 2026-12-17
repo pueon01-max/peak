@@ -72,6 +72,7 @@ def run(src, dst, parts, keep_above=None, maxmove=.09, maxpx=2048, q=86):
         while len(new) % 4: new.append(0)
         v['byteOffset'] = len(new); v['byteLength'] = len(data); new += data
     for im in j.get('images', []): im['mimeType'] = 'image/jpeg'
+    for n in j['nodes']: n.pop('matrix', None)       # Matter Lab exports a 1.15 node scale; keep every model at its measured size
     while len(new) % 4: new.append(0)
     j['buffers'] = [{'byteLength': len(new)}]
     js = json.dumps(j, separators=(',', ':')).encode()
