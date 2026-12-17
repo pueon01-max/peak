@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery.ripples@0.6.3/dist/jquery.ripples.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 /* ───────── design tokens ─────────
@@ -70,6 +72,8 @@ a{color:inherit;text-decoration:none}
 .ripple{position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-radial-gradient(ellipse 60% 18% at 60% 110%,rgba(255,255,255,0) 0 14px,rgba(255,255,255,.22) 15px 16px,rgba(255,255,255,0) 17px 30px);opacity:.55;animation:ripple 7s ease-in-out infinite alternate}
 @keyframes ripple{to{background-position:0 18px;opacity:.35}}
 /* giant tagline that fills with water during STEP 02 */
+#tagWater{position:absolute;left:0;top:0;width:10px;height:10px;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:0;transition:opacity .6s}
+#tagWater.on{opacity:1}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 /* guide (how-to) — hierarchy: ① what to do now (title + one line) ② where you are (small step label + progress) ③ extras (chips) */
 .guide{position:absolute;left:clamp(16px,3.4vw,56px);top:50%;transform:translateY(-50%);width:min(400px,36vw);z-index:5;color:var(--ink)}
@@ -366,13 +370,14 @@ footer a.btn{background:#fff;color:var(--ink)}
     <div class="cloud" style="left:70%;top:30%;width:30vw;height:10vw;animation-duration:52s;opacity:.7"></div>
     <div class="ripple"></div>
   </div>
+  <div id="tagWater" aria-hidden="true"></div>
   <canvas id="stage" aria-label="픽바 H2O 사용법을 자동으로 보여주는 3D 장면"></canvas>
 
   <div class="heroinfo">
     <div class="name" id="heroName">PEAKBAR H2O ICE</div>
     <p>세계 최초, 휴대용 워터 시샤 베이프. 원하는 용액으로 완성하는 나만의 베이핑.</p>
     <span class="ver" id="heroVer">VER. A · 디바이스 + 워터탱크 분리형 3D</span><br>
-    <div class="seg gseg" role="group" aria-label="사용법 안내 시안"><span>안내 시안</span><button data-guide="1" class="on">1 카드</button><button data-guide="2">2 순서</button><button data-guide="3">3 문장</button></div>
+    <div class="seg gseg" role="group" aria-label="사용법 안내 시안"><span>안내 시안</span><button data-guide="1" class="on">1 카드</button><button data-guide="2">2 순서</button><button data-guide="3">3 캡션</button></div>
   </div>
 
   <div class="guide v1" id="guide" aria-live="polite"></div>
@@ -573,23 +578,23 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 /* ───────── copy for the four steps ───────── */
 /* what goes in the tank — one per loop. small Matter Lab objects (generic glasses, no brand marks) */
 const DRINKS = [
-  { key: 'mix', w1: 0x1668e6, w2: 0x8fd6ff, line: '물 1 : 용액 1로 섞어요', name: '물 + 용액', css: '#5fb4ff', color: 0x2f8fff, emissive: 0x1a78e6, h: 398, desc: '물과 전자담배용 용액을 1:1로 섞어서 넣어요. 가장 기본이 되는 방법이에요.' },
-  { key: 'orange', w1: 0xf06a00, w2: 0xffc46a, line: '오늘은 오렌지 소다로', name: '오렌지 소다', css: '#ff8a1c', color: 0xff8a1c, emissive: 0xb04800, h: 507, desc: '물담배 원리라 음료도 돼요. 오늘은 상큼한 오렌지 소다로!' },
-  { key: 'cola', w1: 0x2e1206, w2: 0x9a5a2c, line: '톡 쏘는 콜라로', name: '콜라', css: '#5a2a14', color: 0x4a2210, emissive: 0x200a02, h: 418, desc: '톡 쏘는 콜라를 넣으면 또 다른 한 모금이 돼요.' },
-  { key: 'wine', w1: 0x5e0820, w2: 0xd2406a, line: '향 진한 와인으로', name: '와인', css: '#9c1238', color: 0x8c0f33, emissive: 0x3a0010, h: 507, desc: '향이 진한 와인도 워터탱크에 담을 수 있어요.' },
-  { key: 'whisky', w1: 0x9a520c, w2: 0xf2be6a, line: '묵직한 위스키로', name: '위스키', css: '#c8781e', color: 0xc8781e, emissive: 0x6a3200, h: 338, desc: '묵직한 위스키로 깊은 향을 즐겨도 좋아요.' },
+  { key: 'mix', w1: 0x1668e6, w2: 0x8fd6ff, name: '물 + 용액', css: '#5fb4ff', color: 0x2f8fff, emissive: 0x1a78e6, h: 398, desc: '물과 전자담배용 용액을 1:1로 섞어서 넣어요. 가장 기본이 되는 방법이에요.' },
+  { key: 'orange', w1: 0xf06a00, w2: 0xffc46a, name: '오렌지 소다', css: '#ff8a1c', color: 0xff8a1c, emissive: 0xb04800, h: 507, desc: '물담배 원리라 음료도 돼요. 오늘은 상큼한 오렌지 소다로!' },
+  { key: 'cola', w1: 0x2e1206, w2: 0x9a5a2c, name: '콜라', css: '#5a2a14', color: 0x4a2210, emissive: 0x200a02, h: 418, desc: '톡 쏘는 콜라를 넣으면 또 다른 한 모금이 돼요.' },
+  { key: 'wine', w1: 0x5e0820, w2: 0xd2406a, name: '와인', css: '#9c1238', color: 0x8c0f33, emissive: 0x3a0010, h: 507, desc: '향이 진한 와인도 워터탱크에 담을 수 있어요.' },
+  { key: 'whisky', w1: 0x9a520c, w2: 0xf2be6a, name: '위스키', css: '#c8781e', color: 0xc8781e, emissive: 0x6a3200, h: 338, desc: '묵직한 위스키로 깊은 향을 즐겨도 좋아요.' },
 ];
 const STEPS = [
-  { title: '고르기', line: m => DRINKS[m].line, dur: 2.2,
+  { title: '고르기', dur: 2.2,
     desc: m => DRINKS[m].desc,
     chips: m => DRINKS.map((d, i) => `<span class="chip ${m === i ? 'hot' : ''}"><span class="dot" style="background:${d.css}"></span>${i === 0 ? '물 <b>50%</b> + 용액 <b>50%</b>' : d.name}</span>`) },
-  { title: '채우기', line: 'MAX 선까지만 채워요', dur: 2.8,
+  { title: '채우기', dur: 2.8,
     desc: ['워터탱크에 MAX 선을 넘지 않게만 채워주세요.'],
     chips: () => ['<span class="chip hot"><span class="dot" style="background:#ff3b30"></span><b>MAX</b> 선까지만</span>', '<span class="chip">워터탱크 <b>20ml</b></span>'] },
-  { title: '결합하기', line: '옆면에 딸깍 끼워요', dur: 2.0,
+  { title: '결합하기', dur: 2.0,
     desc: ['채운 탱크를 디바이스 옆면에 맞춰 딸깍 끼우면 준비 끝이에요.'],
     chips: () => ['<span class="chip hot">분리형 워터탱크</span>', '<span class="chip">흡입구는 열어서 사용</span>'] },
-  { title: '즐기기', line: '한 모금, 보글보글', dur: 3.0,
+  { title: '즐기기', dur: 3.0,
     desc: ['한 모금 들이마시면 물속에서 보글보글, 걸러진 향이 부드럽게 올라와요.'],
     chips: () => ['<span class="chip hot">디스플레이로 <b>타임·잔량</b> 확인</span>', '<span class="chip">잔량 0이면 디바이스 교체</span>'] },
 ];
@@ -626,12 +631,27 @@ const root = new THREE.Group(); scene.add(root);
 
 /* ───────── FILL IT. ENJOY IT. — glass letters with depth, filled with rippling water ───────── */
 const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-const tagU = { uMask: { value: null }, uBlur: { value: null }, uRect: { value: new THREE.Vector4() }, uTime: { value: 0 }, uFill: { value: .3 },
+// one smooth surface shared by the glass shader and the jQuery water layer: travelling waves + a damped slosh + a dip under the pour
+const water = { s: 0, sv: 0, push: 0, pk: 0, px: .5, last: 0 };
+function stepWater(now, pourX, pourK, fillRate) {
+  const dt = Math.min(.05, (now - (water.last || now)) / 1000); water.last = now; if (dt <= 0) return;
+  water.sv += (-30 * water.s - 2.4 * water.sv + water.push * 40 + fillRate * 1.5) * dt; water.s += water.sv * dt; water.push *= Math.pow(.02, dt);
+  water.s = Math.max(-.08, Math.min(.08, water.s));
+  water.pk += ((pourK > .01 ? pourK : 0) - water.pk) * Math.min(1, dt * 6); if (pourX >= 0 && pourX <= 1) water.px = pourX;
+  tagU.uWave.value.set(water.s, water.pk, water.px);
+}
+function surfAt(x, t) {
+  const d = x - water.px;
+  return .011 * Math.sin(x * 9 - t * 1.7) + .006 * Math.sin(x * 17 + t * 2.4 + 1.3) + .0025 * Math.sin(x * 43 - t * 3.9)
+    + water.s * (x - .5) - .02 * water.pk * Math.exp(-d * d / .0025) * (.75 + .25 * Math.sin(t * 18));
+}
+addEventListener('pointermove', e => { water.push += (e.movementX || 0) / innerWidth * .9; });
+const tagU = { uWave: { value: new THREE.Vector3() }, uMask: { value: null }, uBlur: { value: null }, uRect: { value: new THREE.Vector4() }, uTime: { value: 0 }, uFill: { value: .3 },
   uW1: { value: new THREE.Color(0x1668e6) }, uW2: { value: new THREE.Color(0x8fd6ff) }, uTilt: { value: new THREE.Vector2() }, uReady: { value: 0 } };
 const tagMat = new THREE.ShaderMaterial({ uniforms: tagU, transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true,
   vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `
-  uniform sampler2D uMask, uBlur; uniform vec4 uRect; uniform float uTime, uFill, uReady; uniform vec3 uW1, uW2; uniform vec2 uTilt;
+  uniform sampler2D uMask, uBlur; uniform vec3 uWave; uniform vec4 uRect; uniform float uTime, uFill, uReady; uniform vec3 uW1, uW2; uniform vec2 uTilt;
   float M(vec2 p){ return texture2D(uMask, p).r; }
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   void main(){
@@ -639,8 +659,12 @@ const tagMat = new THREE.ShaderMaterial({ uniforms: tagU, transparent: true, dep
     vec2 uv = (gl_FragCoord.xy - uRect.xy) / uRect.zw;
     if (uv.x < -.02 || uv.x > 1.06 || uv.y < -.12 || uv.y > 1.02) discard;
     float t = uTime, m = M(uv);
-    // water surface: three travelling waves + a slow swell
-    float surf = uFill + .022 * sin(uv.x * 8.0 + t * 1.6) + .011 * sin(uv.x * 21.0 - t * 2.3) + .005 * sin(uv.x * 47.0 + t * 3.4) + .008 * sin(t * .7);
+    // surface height from the wave simulation (+ fine capillary ripples), liquid climbs the walls a little (meniscus)
+    float blurC = texture2D(uBlur, uv).r;
+    float px = uv.x - uWave.z;
+    float surf = uFill + .011 * sin(uv.x * 9. - t * 1.7) + .006 * sin(uv.x * 17. + t * 2.4 + 1.3) + .0025 * sin(uv.x * 43. - t * 3.9)
+               + uWave.x * (uv.x - .5) - .02 * uWave.y * exp(-px * px / .0025) * (.75 + .25 * sin(t * 18.));
+    float slope = (.099 * cos(uv.x * 9. - t * 1.7) + .102 * cos(uv.x * 17. + t * 2.4 + 1.3) + .1075 * cos(uv.x * 43. - t * 3.9) + uWave.x) * 4.;
     // extruded depth toward the lower right (follows the pointer a little)
     vec2 ex = vec2(.0022 + uTilt.x * .0016, -.0052 + uTilt.y * .0022);
     float side = 0., sideK = 0.;
@@ -652,24 +676,26 @@ const tagMat = new THREE.ShaderMaterial({ uniforms: tagU, transparent: true, dep
     vec3 n = normalize(vec3(-bx * 7., -by * 7., 1.)), L = normalize(vec3(-.45, .7, .75));
     float diff = clamp(dot(n, L), 0., 1.), spec = pow(clamp(dot(reflect(-L, n), vec3(0., 0., 1.)), 0., 1.), 28.);
     float rim = 1. - n.z;
+    float topH = .022;                                   // the liquid's top surface, seen slightly from above
     vec4 col = vec4(0.);
     if (m > .02) {
       float a = smoothstep(.02, .55, m);
       vec3 c = vec3(.94, .975, 1.) * (.72 + .3 * diff) + spec;          // empty glass part
       float al = .30 + .55 * rim + spec * .5;
-      if (uv.y < surf) {
-        float d = surf - uv.y;
-        vec3 w = mix(uW2, uW1, smoothstep(0., .55, d));
-        float cs = sin(uv.x * 34. + t * 1.3 + sin(uv.y * 9. + t)) + sin(uv.y * 29. - t * 1.6) + sin((uv.x + uv.y) * 21. + t * .8);
-        w += pow(clamp(cs / 6. + .5, 0., 1.), 7.) * .55;                   // caustics
-        vec2 g = uv * vec2(70., 26.); g.y -= t * 1.4; vec2 id = floor(g), f = fract(g) - .5;
-        float h = hash(id); f.x += sin(t * 2. + h * 6.28) * .18;
-        float bub = h > .86 ? smoothstep(.2, .14, length(f)) - smoothstep(.12, .06, length(f)) * .6 : 0.;
-        w += bub * .6 * smoothstep(.0, .05, d);
-        w = w * (.82 + .25 * diff) + spec * .7;
-        float line = 1. - smoothstep(0., .016, abs(d));
-        c = mix(w, vec3(1.), line * .85); al = .93;
-      } else if (uv.y < surf + .03) { c += .15; }
+      float d = surf - uv.y;
+      if (d > 0.) {
+        // the water itself is real (jQuery ripples refracting a water texture, behind this canvas): here only glass, bubbles and the waterline
+        float line = 1. - smoothstep(0., .01, d);
+        c = vec3(1.) * (.9 + .1 * diff) + spec;
+        al = .06 + .35 * rim * (.5 + .5 * diff) + spec * .6 + line * .85;
+        c = mix(c, vec3(1.), line);
+      } else if (d > -topH) {
+        // top face of the liquid: lighter, reflective, ripples catch the light
+        float k = -d / topH;
+        vec3 top = mix(uW2 * 1.15 + .12, uW2 * .95, k);
+        top += pow(clamp(.5 + .5 * slope, 0., 1.), 4.) * .45 + .25 * pow(1. - k, 6.);
+        c = mix(top, c, smoothstep(.75, 1., k)); al = mix(.92, al, smoothstep(.75, 1., k));
+      }
       col = vec4(c, clamp(al, 0., 1.) * a);
     } else if (side > .5) {
       vec3 sc = mix(vec3(.62, .8, 1.), vec3(.22, .46, .86), sideK);
@@ -689,13 +715,58 @@ async function buildTagline() {
     g.fillText('FILL IT.', W / 2, 390); g.fillText('ENJOY IT.', W / 2, 760);
     const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
   };
-  tagU.uMask.value = mk(false); tagU.uBlur.value = mk(true); tagU.uReady.value = 1; tagRect();
+  tagU.uMask.value = mk(false); tagU.uBlur.value = mk(true); tagU.uReady.value = 1;
+  // text mask (white letters on transparent) for the real-water layer
+  const mc = document.createElement('canvas'); mc.width = W; mc.height = H; const mg = mc.getContext('2d');
+  mg.fillStyle = '#fff'; mg.textAlign = 'center'; mg.font = '900 380px Inter, Pretendard, sans-serif'; if ('letterSpacing' in mg) mg.letterSpacing = '-20px';
+  mg.fillText('FILL IT.', W / 2, 390); mg.fillText('ENJOY IT.', W / 2, 760);
+  const url = mc.toDataURL(); tagWater.style.webkitMaskImage = tagWater.style.maskImage = `url(${url})`;
+  try { await causticImg.decode(); } catch (e) {}
+  tagRect(); setWaterTexture();
+  try { $(tagWater).ripples({ resolution: 384, dropRadius: 16, perturbance: .05, interactive: false }); waterOn = true; tagWater.classList.add('on'); } catch (e) { console.warn('ripples', e); }
 }
+const tagWater = document.getElementById('tagWater'); let waterOn = false, lastDrop = 0;
+const causticImg = new Image(); causticImg.src = 'img/caustic.jpg';
+function waterTexture(w1, w2) {
+  const W = 1024, H = 450, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const a = new THREE.Color(w1), b = new THREE.Color(w2);
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, b.getStyle()); gr.addColorStop(.5, a.clone().lerp(b, .35).getStyle()); gr.addColorStop(1, a.clone().multiplyScalar(.75).getStyle());
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (causticImg.complete && causticImg.naturalWidth) {
+    g.globalCompositeOperation = 'screen'; g.globalAlpha = .55; g.drawImage(causticImg, 0, 0, W, H);
+    g.globalAlpha = .25; g.drawImage(causticImg, -W * .3, -H * .2, W * 1.6, H * 1.6);
+  }
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  const top = g.createLinearGradient(0, 0, 0, H * .35); top.addColorStop(0, 'rgba(255,255,255,.28)'); top.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = top; g.fillRect(0, 0, W, H * .35);
+  return c.toDataURL('image/jpeg', .92);
+}
+function setWaterTexture() {
+  const d = DRINKS[state.colorMode || 0], u = waterTexture(d.w1, d.w2);
+  if (waterOn) $(tagWater).ripples('set', 'imageUrl', u); else tagWater.style.backgroundImage = `url(${u})`;
+}
+function updateWater(now, pourPx) {
+  if (!waterOn) return;
+  const r = tagRect.box; if (!r) return;
+  const t = tagU.uTime.value, lvl = tagU.uFill.value, pts = [];
+  for (let i = 0; i <= 64; i++) { const x = i / 64; pts.push(`${(x * 100).toFixed(2)}% ${((1 - (lvl + surfAt(x, t))) * 100).toFixed(2)}%`); }
+  tagWater.style.clipPath = `polygon(${pts.join(',')}, 100% 100%, 0% 100%)`;
+  const yS = (1 - lvl) * r.h;
+  if (pourPx >= 0 && pourPx <= 1 && now - lastDrop > 90) { lastDrop = now; $(tagWater).ripples('drop', pourPx * r.w, yS + 6, 26, .06); }
+  else if (now - lastDrop > 420) { lastDrop = now; $(tagWater).ripples('drop', Math.random() * r.w, yS + Math.random() * (r.h - yS), 18, .018); }
+}
+addEventListener('pointermove', e => {
+  if (!waterOn || !tagRect.box) return; const r = tagRect.box, x = e.clientX - r.x, y = e.clientY - r.y;
+  if (x > 0 && y > 0 && x < r.w && y < r.h && y > (1 - tagU.uFill.value) * r.h) $(tagWater).ripples('drop', x, y, 12, .035);
+});
 function tagRect() {
   const w = canvas.clientWidth, h = canvas.clientHeight, pr = renderer.getPixelRatio(), phone = w < 760;
   const rw = phone ? w * 1.02 : Math.min(w * .62, 1240), rh = rw * 900 / 2048;
   const cx = phone ? w / 2 : w * .66, cy = phone ? h * .30 : h * .5;     // css px, y from top
   tagU.uRect.value.set((cx - rw / 2) * pr, (h - cy - rh / 2) * pr, rw * pr, rh * pr);
+  const hero = canvas.getBoundingClientRect(); tagRect.box = { x: hero.left + cx - rw / 2, y: hero.top + cy - rh / 2, w: rw, h: rh };
+  Object.assign(tagWater.style, { left: (cx - rw / 2) + 'px', top: (cy - rh / 2) + 'px', width: rw + 'px', height: rh + 'px' });
+  if (waterOn) $(tagWater).ripples('updateSize');
 }
 const verA = new THREE.Group(), verB = new THREE.Group(); root.add(verA, verB);
 
@@ -900,7 +971,7 @@ document.querySelectorAll('[data-product]').forEach(b => b.onclick = () => setPr
 document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => setVer(b.dataset.ver));
 function liquidColor() {
   const d = DRINKS[state.colorMode];
-  liquidMat.color.set(d.color); liquidMat.emissive.set(d.emissive); tagU.uW1.value.set(d.w1); tagU.uW2.value.set(d.w2); liquidMat.opacity = d.key === 'mix' ? .72 : .84;
+  liquidMat.color.set(d.color); liquidMat.emissive.set(d.emissive); tagU.uW1.value.set(d.w1); tagU.uW2.value.set(d.w2); if (typeof setWaterTexture === 'function' && tagU.uReady.value) setWaterTexture(); liquidMat.opacity = d.key === 'mix' ? .72 : .84;
   B.stream.material.color.set(d.color); B.stream.material.emissive.set(d.emissive); gaugeFill.style.background = d.key === 'mix' ? '' : d.css;
   A.stream.material.color.copy(liquidMat.color); A.stream.material.emissive.copy(liquidMat.emissive);
 }
@@ -921,7 +992,7 @@ function showStep(i) {
     const items = guide.querySelectorAll('li'); const line = guide.querySelector('#gLine');
     requestAnimationFrame(() => { const on = items[i]; line.style.height = (on.offsetTop + 14 - 14) + 'px'; });
   } else if (state.guide === 3) {
-    guide.innerHTML = `<div class="g-cap">${HEAD}<div class="swap"><span class="g-pill">STEP ${n} <span>/ 04</span> ${s.title}</span><h3 class="g-line">${val(s.line, m)}</h3><p class="g-desc">${desc}</p>${chips}</div></div>`;
+    guide.innerHTML = `<div class="g-cap">${HEAD}<div class="swap"><span class="g-pill">STEP ${n} <span>/ 04</span></span><h3 class="g-line">${s.title}</h3><p class="g-desc">${desc}</p>${chips}</div></div>`;
   } else {
     guide.innerHTML = `<div class="g-card">${HEAD}<div class="swap"><div class="g-step">STEP ${n} <span>/ 04</span></div><h3 class="g-title">${s.title}</h3><p class="g-desc">${desc}</p>${chips}</div><div class="g-prog">${STEPS.map((t, k) => `<i class="${k < i ? 'done' : ''}"><b></b></i>`).join('')}</div></div>`;
   }
@@ -1026,7 +1097,11 @@ function frame(now) {
   if (step === 0) fill = 1 - easeOut(seg(u, 0, .25)) ; if (step === 0 && T < LOOP) fill = 0;
   if (step === 1) fill = ease(seg(u, .22, .82));
   if (step >= 2) fill = 1;
-  tagU.uFill.value += ((.3 + .52 * fill) - tagU.uFill.value) * .08; tagU.uTime.value = now / 1000; tagU.uTilt.value.set(mouse.x, mouse.y);
+  { const target = .3 + .52 * fill, prev = tagU.uFill.value; tagU.uFill.value += (target - prev) * .06;
+    const so = state.ver === 'a' ? A.stream : B.stream, pk = so.visible ? so.scale.x : 0; let px = -1;
+    if (pk > .01) { _t.set(0, .5, 0); so.localToWorld(_t); _t.project(camera); const r = tagU.uRect.value, pr = renderer.getPixelRatio(); px = (((_t.x * .5 + .5) * canvas.clientWidth * pr) - r.x) / r.z; }
+    stepWater(now, px, pk, (tagU.uFill.value - prev) * 60); updateWater(now, pk > .01 ? px : -1); }
+  tagU.uTime.value = now / 1000; tagU.uTilt.value.set(mouse.x, mouse.y);
   const ledState = { time: 0, liquid: 88, battery: 88, on: .6, gauge: 0 };
 
   if (state.ver === 'a') {
