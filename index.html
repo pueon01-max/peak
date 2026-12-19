@@ -138,6 +138,29 @@ a{color:inherit;text-decoration:none}
 .guide.v1 .g-prog i.on .gi{background:#c6ec5f;box-shadow:0 0 0 5px rgba(198,236,95,.2)}.guide.v1 .g-prog i.on .gi svg{stroke:#0c1016;stroke-width:2}
 .guide.v1 .g-prog i.on em{color:#fff}
 .guide.v3 .g-main{margin-top:14px}.guide.v3 .g-line{margin-top:0}
+/* ===== guide: editorial type (bilingual) ===== */
+.hero[data-guide=d] .rail{display:none}
+/* D editorial type */
+.guide.vd{word-break:keep-all;width:min(490px,35vw);top:max(132px,calc(50% - 250px));transform:none}
+.ed-brand{display:flex;align-items:center;gap:10px}
+.ed-n{margin-top:clamp(28px,5vh,52px);font-size:12px;font-weight:800;letter-spacing:.1em;color:#0b1f44}.ed-n em{font-style:normal;opacity:.45}
+.ed-title{display:flex;align-items:center;gap:18px;margin-top:8px}
+.ed-title h3{font-size:clamp(58px,6.6vw,98px);font-weight:900;letter-spacing:-.06em;line-height:.95;color:#0b1f44}
+.ed-title .g-pic{width:70px;height:70px;border-radius:20px}
+.ed-desc{font-size:clamp(16px,1.35vw,19px);line-height:1.55;font-weight:500;color:rgba(11,31,68,.84);margin-top:16px;max-width:28em}
+.ed-en{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:clamp(20px,1.85vw,27px);font-weight:900;letter-spacing:.1em;color:#2a86ff;line-height:1}
+.ed-en::before{content:"";width:30px;height:3px;border-radius:3px;background:currentColor}
+.ed-desc-en{font-size:clamp(13px,1.02vw,15px);line-height:1.55;font-weight:500;color:rgba(11,31,68,.56);margin-top:5px;max-width:31em}
+.ed-brand .g-label i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);margin-left:5px}
+.guide.vd .chips{margin-top:16px}
+.guide.vd .chip{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.75)}.guide.vd .chip.hot{background:#0b1f44;border-color:#0b1f44;color:#fff}
+.ed-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(28px,5vh,48px)}
+.ed-steps span{display:grid;gap:3px;font-size:14px;font-weight:700;color:rgba(11,31,68,.42);letter-spacing:-.02em}
+.ed-steps em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;white-space:nowrap}
+.ed-steps u{display:block;height:3px;border-radius:3px;background:rgba(11,31,68,.12);margin-top:8px;position:relative;overflow:hidden}
+.ed-steps u b{position:absolute;inset:0 auto 0 0;width:0;background:#0b1f44}
+.ed-steps .done{color:rgba(11,31,68,.75)}.ed-steps .done u b{width:100%;background:rgba(11,31,68,.55)}
+.ed-steps .on{color:#0b1f44}
 /* guide (how-to) — hierarchy: ① what to do now (title + one line) ② where you are (small step label + progress) ③ extras (chips) */
 .guide{position:absolute;left:clamp(16px,3.4vw,56px);top:50%;transform:translateY(-50%);width:min(400px,36vw);z-index:5;color:var(--ink)}
 .g-card{padding:22px 24px 20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow)}
@@ -356,6 +379,28 @@ footer a.btn{background:#fff;color:var(--ink)}
 
 /* ───────── responsive ───────── */
 @media (min-width:761px) and (max-width:1099px) and (orientation:portrait){
+  .hero .guide.vd{left:44px;right:44px;width:auto;top:auto;bottom:clamp(26px,4vh,48px);transform:none}
+  .hero .guide.vd .ed-n{margin-top:18px}
+  .hero .guide.vd .ed-title h3{font-size:78px}
+  .hero .guide.vd .ed-steps{margin-top:24px}
+}
+@media (min-width:761px) and (max-width:1099px) and (orientation:landscape){
+  .hero .guide.vd{width:min(440px,40vw)}
+}
+@media (max-width:760px){
+  .hero .guide.vd{left:20px;right:20px;width:auto;top:auto;bottom:20px;transform:none}
+  .hero .guide.vd .ed-n{margin-top:12px;font-size:11px}
+  .hero .guide.vd .ed-title{gap:12px;margin-top:4px}
+  .hero .guide.vd .ed-title h3{font-size:48px}
+  .hero .guide.vd .ed-title .g-pic{width:48px;height:48px;border-radius:14px}
+  .hero .guide.vd .ed-en{font-size:17px;margin-top:8px;gap:8px}.hero .guide.vd .ed-en::before{width:18px}
+  .hero .guide.vd .ed-desc{font-size:14px;margin-top:10px}
+  .hero .guide.vd .ed-desc-en{font-size:12px;margin-top:3px}
+  .hero .guide.vd .chips{margin-top:10px}
+  .hero .guide.vd .ed-steps{margin-top:14px;gap:8px}.hero .guide.vd .ed-steps span{font-size:12px}.hero .guide.vd .ed-steps em{font-size:9.5px;letter-spacing:.04em}
+  .hero .guide.vd .ed-brand .g-auto{display:none}
+}
+@media (min-width:761px) and (max-width:1099px) and (orientation:portrait){
   .guide,.guide.v1,.guide.v2,.guide.v3{left:50%;right:auto;top:auto;bottom:calc(clamp(18px,4vh,40px) + 92px);transform:translateX(-50%);width:min(620px,calc(100% - 64px))}
   .guide.v2{bottom:clamp(18px,4vh,40px)}
   .guide.v1 .g-card{padding:22px 26px 20px}
@@ -462,11 +507,10 @@ footer a.btn{background:#fff;color:var(--ink)}
   <div class="heroinfo">
     <div class="name" id="heroName">PEAKBAR H2O ICE</div>
     <p>세계 최초, 휴대용 워터 시샤 베이프. 원하는 용액으로 완성하는 나만의 베이핑.</p>
-    <span class="ver" id="heroVer">VER. A · 디바이스 + 워터탱크 분리형 3D</span><br>
-    <div class="seg gseg" role="group" aria-label="사용법 안내 시안"><span>안내 시안</span><button data-guide="1" class="on">1 카드</button><button data-guide="2">2 순서</button><button data-guide="3">3 캡션</button></div>
+    <span class="ver" id="heroVer">VER. A · 디바이스 + 워터탱크 분리형 3D</span>
   </div>
 
-  <div class="guide v1" id="guide" aria-live="polite"></div>
+  <div class="guide vd" id="guide" aria-live="polite"></div>
 
   <div class="rail" id="rail">
     <button data-step="0"><span class="ri" data-ico="0"></span><span class="n">01</span><span class="t">고르기</span><span class="bar"><i></i></span></button>
@@ -664,23 +708,23 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 /* ───────── copy for the four steps ───────── */
 /* what goes in the tank — one per loop. small Matter Lab objects (generic glasses, no brand marks) */
 const DRINKS = [
-  { key: 'mix', w1: 0x1668e6, w2: 0x8fd6ff, name: '물 + 용액', css: '#5fb4ff', color: 0x2f8fff, emissive: 0x1a78e6, h: 398, desc: '물과 전자담배용 용액을 1:1로 섞어서 넣어요. 가장 기본이 되는 방법이에요.' },
-  { key: 'orange', w1: 0xf06a00, w2: 0xffc46a, name: '오렌지 소다', css: '#ff8a1c', color: 0xff8a1c, emissive: 0xb04800, h: 507, desc: '물담배 원리라 음료도 돼요. 오늘은 상큼한 오렌지 소다로!' },
-  { key: 'cola', w1: 0x2e1206, w2: 0x9a5a2c, name: '콜라', css: '#5a2a14', color: 0x4a2210, emissive: 0x200a02, h: 418, desc: '톡 쏘는 콜라를 넣으면 또 다른 한 모금이 돼요.' },
-  { key: 'wine', w1: 0x5e0820, w2: 0xd2406a, name: '와인', css: '#9c1238', color: 0x8c0f33, emissive: 0x3a0010, h: 507, desc: '향이 진한 와인도 워터탱크에 담을 수 있어요.' },
-  { key: 'whisky', w1: 0x9a520c, w2: 0xf2be6a, name: '위스키', css: '#c8781e', color: 0xc8781e, emissive: 0x6a3200, h: 338, desc: '묵직한 위스키로 깊은 향을 즐겨도 좋아요.' },
+  { key: 'mix', w1: 0x1668e6, w2: 0x8fd6ff, name: '물 + 용액', css: '#5fb4ff', color: 0x2f8fff, emissive: 0x1a78e6, h: 398, desc: '물과 전자담배용 용액을 1:1로 섞어서 넣어요. 가장 기본이 되는 방법이에요.', descEn: 'Mix water and e-liquid 1:1. The most basic way to start.' },
+  { key: 'orange', w1: 0xf06a00, w2: 0xffc46a, name: '오렌지 소다', css: '#ff8a1c', color: 0xff8a1c, emissive: 0xb04800, h: 507, desc: '물담배 원리라 음료도 돼요. 오늘은 상큼한 오렌지 소다로!', descEn: 'It works like a hookah, so drinks work too. Today, a zesty orange soda!' },
+  { key: 'cola', w1: 0x2e1206, w2: 0x9a5a2c, name: '콜라', css: '#5a2a14', color: 0x4a2210, emissive: 0x200a02, h: 418, desc: '톡 쏘는 콜라를 넣으면 또 다른 한 모금이 돼요.', descEn: 'Add fizzy cola for a whole different sip.' },
+  { key: 'wine', w1: 0x5e0820, w2: 0xd2406a, name: '와인', css: '#9c1238', color: 0x8c0f33, emissive: 0x3a0010, h: 507, desc: '향이 진한 와인도 워터탱크에 담을 수 있어요.', descEn: 'Even rich, aromatic wine can go in the water tank.' },
+  { key: 'whisky', w1: 0x9a520c, w2: 0xf2be6a, name: '위스키', css: '#c8781e', color: 0xc8781e, emissive: 0x6a3200, h: 338, desc: '묵직한 위스키로 깊은 향을 즐겨도 좋아요.', descEn: 'Savor deep notes with a bold whisky.' },
 ];
 const STEPS = [
-  { title: '고르기', dur: 2.2,
+  { title: '고르기', en: 'CHOOSE', descEn: m => DRINKS[m].descEn, dur: 2.2,
     desc: m => DRINKS[m].desc,
     chips: m => DRINKS.map((d, i) => `<span class="chip ${m === i ? 'hot' : ''}"><span class="dot" style="background:${d.css}"></span>${i === 0 ? '물 <b>50%</b> + 용액 <b>50%</b>' : d.name}</span>`) },
-  { title: '채우기', dur: 2.8,
+  { title: '채우기', en: 'FILL', descEn: ['Fill the water tank, just don\'t go past the MAX line.'], dur: 2.8,
     desc: ['워터탱크에 MAX 선을 넘지 않게만 채워주세요.'],
     chips: () => ['<span class="chip hot"><span class="dot" style="background:#ff3b30"></span><b>MAX</b> 선까지만</span>', '<span class="chip">워터탱크 <b>20ml</b></span>'] },
-  { title: '결합하기', dur: 2.0,
+  { title: '결합하기', en: 'CLICK', descEn: ['Line the filled tank up with the side of the device and click it in. You\'re all set.'], dur: 2.0,
     desc: ['채운 탱크를 디바이스 옆면에 맞춰 딸깍 끼우면 준비 끝이에요.'],
     chips: () => ['<span class="chip hot">분리형 워터탱크</span>', '<span class="chip">흡입구는 열어서 사용</span>'] },
-  { title: '즐기기', dur: 3.0,
+  { title: '즐기기', en: 'ENJOY', descEn: ['Take a draw and it bubbles through the water, the filtered flavor rising soft and smooth.'], dur: 3.0,
     desc: ['한 모금 들이마시면 물속에서 보글보글, 걸러진 향이 부드럽게 올라와요.'],
     chips: () => ['<span class="chip hot">디스플레이로 <b>타임·잔량</b> 확인</span>', '<span class="chip">잔량 0이면 디바이스 교체</span>'] },
 ];
@@ -1097,7 +1141,7 @@ const guide = document.getElementById('guide');
 const railBtns = [...document.querySelectorAll('#rail button')];
 const heroEl = document.getElementById('top');
 let lastStep = -1, lastMode = -1;
-state.guide = +(new URLSearchParams(location.search).get('guide') || 1);
+{ const g = new URLSearchParams(location.search).get('guide') || 'd'; state.guide = /^\d$/.test(g) ? +g : g; }
 const PIC = [
   // 01 고르기: three bottles, the chosen one hops up
   `<svg viewBox="0 0 80 80"><g class="p1a"><path d="M10 66V44l4-6v-6h6v6l4 6v22z"/><rect x="12" y="52" width="10" height="12" rx="1.5" class="lq" style="opacity:.55"/></g>
@@ -1128,7 +1172,15 @@ const val = (v, m) => typeof v === 'function' ? v(m) : Array.isArray(v) ? v[0] :
 function showStep(i) {
   const m = state.mode, s = STEPS[i], n = String(i + 1).padStart(2, '0');
   const desc = val(s.desc, m), chips = `<div class="chips">${s.chips(m).join('')}</div>`;
-  guide.className = 'guide v' + state.guide;
+  guide.className = 'guide v' + state.guide; heroEl.dataset.guide = state.guide;
+  const cls = k => k < i ? 'done' : k === i ? 'on' : '';
+  const pic = k => `<div class="g-pic" style="--dc:${DRINKS[m].css}">${PIC[k]}</div>`;
+  const LOGO = '<img class="g-logo" src="img/logo.png" alt="PEAKBAR">', AUTO = '<span class="g-auto"><i></i>자동 재생</span>';
+  if (state.guide === 'd') {
+    // D — editorial type: no box, the step name itself is the headline
+    guide.innerHTML = `<div class="ed"><div class="ed-brand">${LOGO}<span class="g-label">H2O 사용법 <i>HOW TO USE</i></span>${AUTO}</div><div class="ed-n swap">STEP ${n} <em>/ 04</em></div><div class="ed-title swap"><h3>${s.title}</h3>${pic(i)}</div><div class="ed-en swap">${s.en}</div><p class="ed-desc swap">${desc}</p><p class="ed-desc-en swap" lang="en">${val(s.descEn, m)}</p><div class="swap">${chips}</div><nav class="ed-steps">${STEPS.map((t, k) => `<span class="${cls(k)}"><em>0${k + 1} · ${t.en}</em>${t.title}<u><b class="prog-b"></b></u></span>`).join('')}</nav></div>`;
+    return;
+  }
   if (state.guide === 2) {
     guide.innerHTML = `<div class="g-card">${HEAD}<ol class="g-list"><span class="line" id="gLine"></span>${STEPS.map((t, k) => `<li class="${k < i ? 'done' : k === i ? 'on' : ''}"><span class="n">${k < i ? '✓' : k + 1}</span><div><b>${t.title}</b>${k === i ? `<div class="more swap"><div class="g-pic sm" style="--dc:${DRINKS[m].css}">${PIC[i]}</div><p class="g-desc">${desc}</p>${chips}</div>` : ''}</div></li>`).join('')}</ol></div>`;
     const items = guide.querySelectorAll('li'); const line = guide.querySelector('#gLine');
@@ -1234,7 +1286,7 @@ function frame(now) {
   if (state.colorMode !== state.mode && (step > 0 || u > .26 || T < LOOP)) { state.colorMode = state.mode; liquidColor(); }
   if (step !== lastStep) { showStep(step); lastStep = step; }
   railBtns.forEach((b, i) => { b.classList.toggle('on', i === step); b.classList.toggle('done', i < step); b.querySelector('i').style.width = i === step ? (u * 100).toFixed(1) + '%' : ''; });
-  { const gb = guide.querySelectorAll('.g-prog i b'); if (gb[step]) gb[step].style.width = (u * 100).toFixed(1) + '%'; }
+  { const w = (u * 100).toFixed(1) + '%'; guide.querySelectorAll('.g-prog i b, .prog-b').forEach((b, k) => { if (k % 4 === step) b.style.width = w; }); }
 
   mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
   root.position.set(stage.x, stage.y, 0); root.scale.setScalar(stage.s);
